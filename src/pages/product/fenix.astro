@@ -1,49 +1,24 @@
 ---
-import CallToAction from '~/components/widgets/CallToAction.astro';
-import Content from '~/components/widgets/Content.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Hero2 from '~/components/widgets/Hero2.astro';
-import Testimonials from '~/components/widgets/Testimonials.astro';
-import Layout from '~/layouts/LandingLayoutProduct.astro';
-import HeroImagen from '~/assets/images/plataforma.png';
-import RegistroFenix from '~/assets/images/RegistroFenix.png';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import FondoVideo from '~/layouts/FondoVideo.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Brands from '~/components/widgets/Brands.astro';
+import Formulariocontacto from '~/components/widgets/Formulariocontacto.astro';
+
+import fenixLogo from '~/assets/images/crmfenix.png';
 import DashboardFenix from '~/assets/images/DashboardFenix.png';
 import CrearContactoFenix from '~/assets/images/CrearContactoFenix.png';
 import GestionarFenix from '~/assets/images/GestionarFenix.png';
 import AsignacionFenix from '~/assets/images/AsignacionFenix.png';
 import ListaFenix from '~/assets/images/ListaFenix.png';
-import Hero1 from '~/components/widgets/Hero1.astro';
-import HeroImagen1 from '~/assets/images/logos-fenix.png';
-import HeroImagen2 from '~/assets/images/conecta.png';
-import Features4 from '~/components/widgets/Features4.astro';
-import iconomnicanal from '~/assets/images/iconomnicanal.png';
-import iconllamadavoip from '~/assets/images/iconllamadavoip.png';
-import icon360 from '~/assets/images/icon360.png';
-import iconapi from '~/assets/images/iconapi.png'
-import icondash from '~/assets/images/icondash.png'
-import icongestion from '~/assets/images/icongestion.png'
-import iconbotsia from '~/assets/images/iconbotsia.png'
-import iconplatform from '~/assets/images/iconplatform.png'
-import iconnube from '~/assets/images/iconnube.png'
-import iconmeta from '~/assets/images/iconmeta.png'
-import Formulariocontacto from '~/components/widgets/Formulariocontacto.astro'
-import Crmfenix from '~/assets/images/crmfenix.png'
+import videoPoster from '~/assets/images/fenix-video-poster.jpg';
+import videofenix from '~/assets/images/video-fenix.mp4';
 
-import videofenix from '~/assets/images/video-fenix.mp4'
-
-//import EstadisticaVideo from '~/assets/images/Estadistica.mp4';
-import CampaniaVideo from '~/assets/images/Campania.mp4';
-import AsignacionVideo from '~/assets/images/Asignacion.mp4';
-import ListasVideo from '~/assets/images/Lista.mp4';
-import TeleoperadorVideo from '~/assets/images/Teleoperador.mp4';
-import AuditoriaVideo from '~/assets/images/Auditoria.mp4';
-import SupervisorVideo from '~/assets/images/Supervisor.mp4';
-import Brands from '~/components/widgets/Brands.astro';
-import Brands2 from '~/components/widgets/Brands2.astro';
-import ContactUs from '~/components/widgets/ContactForm.astro';
-import Button from '~/components/ui/Button.astro';
-
-//------marcas carrousel 1
+// Logos de clientes
 import Santander from '~/assets/images/Santander.jpg';
 import Regalariza from '~/assets/images/Regalariza.png';
 import MundoCreditos from '~/assets/images/Mundo_creditos.png';
@@ -55,11 +30,10 @@ import GrupoMok from '~/assets/images/grupo_mok.png';
 import Falabella from '~/assets/images/fallabella.png';
 import ClinicaLasCondes from '~/assets/images/Clinicalascondes.png';
 import ClinicaCordillera from '~/assets/images/clinica-cordillera.png';
-import Clinica_U_de_los_andes from '~/assets/images/Clinica_U_de_los_andes.png';
+import ClinicaUAndes from '~/assets/images/Clinica_U_de_los_andes.png';
 import Wom from '~/assets/images/Wom.png';
 import Bupa from '~/assets/images/Bupa.png';
 import Cevsa from '~/assets/images/cevsa.png';
-//------marcas carrousel 2
 import Bice from '~/assets/images/Bice.png';
 import Ripley from '~/assets/images/Ripley.png';
 import Sura from '~/assets/images/Sura.png';
@@ -74,423 +48,406 @@ import Corona from '~/assets/images/Corona.png';
 import Security from '~/assets/images/Security.png';
 import Equifax from '~/assets/images/Equifax.png';
 import Aiep from '~/assets/images/Aiep.png';
-import FondoFenix from '~/assets/images/fondo-blanco-azul.png';
-
-
-
-import FondoVideo from "~/layouts/FondoVideo.astro";
-import Contentfenix from '~/components/widgets/Contentfenix.astro';
-import Contentfenixvideo from '~/components/widgets/ContentfenixVideo.astro';
-
-
-let baseURL = 'https://app.neighbour.cl/';
-if (typeof window !== 'undefined') {
-  const currentURL = window.location.href;
-  if (currentURL.includes('localhost')) {
-    baseURL = 'http://127.0.0.1:8000/';
-  }
-}
-const registerURL = `${baseURL}register?app=crm`;
 
 const metadata = {
   title: 'FENIX Contact Center Suite - Neighbour Technology',
-  description: 'Maximiza la gestión de tus contactos con nuestro software todo en uno: realiza llamadas VoIP, envía SMS, correos electrónicos y mensajes de WhatsApp, mantén un historial organizado y automatiza tareas con bots de IA personalizados. Simplifica tu comunicación y aumenta tu productividad',
-  ignoreTitleTemplate: true
+  description:
+    'Maximiza la gestión de tus contactos con nuestro software todo en uno: realiza llamadas VoIP, envía SMS, correos electrónicos y mensajes de WhatsApp, mantén un historial organizado y automatiza tareas con bots de IA personalizados. Simplifica tu comunicación y aumenta tu productividad',
+  ignoreTitleTemplate: true,
 };
+
+const registerURL = 'https://app.neighbour.cl/register?app=crm';
+const demoURL = `https://wa.me/56963238857?text=${encodeURIComponent('Hola, quiero una demo de FENIX Contact Center Suite')}`;
+
+const channels = [
+  { icon: 'tabler:phone-call', label: 'Llamadas VoIP' },
+  { icon: 'tabler:message-2', label: 'SMS' },
+  { icon: 'tabler:mail', label: 'Correo' },
+  { icon: 'tabler:brand-whatsapp', label: 'WhatsApp' },
+  { icon: 'tabler:brand-meta', label: 'Formularios Meta' },
+];
+
+const values = [
+  { icon: 'tabler:bolt', title: 'Más velocidad', text: 'Contacta a más clientes en menos tiempo.' },
+  { icon: 'tabler:clipboard-check', title: 'Más registro', text: 'Cada gestión queda guardada y auditada.' },
+  { icon: 'tabler:headset', title: 'Mejor atención', text: 'Tu equipo ve el historial antes de hablar.' },
+];
+
+const features = [
+  { icon: 'tabler:messages', title: 'Omnicanal total', text: 'Llamadas, SMS, correo y WhatsApp desde una sola plataforma.' },
+  { icon: 'tabler:phone-call', title: 'Llamadas VoIP integradas', text: 'Llama a tus contactos directamente desde FENIX.' },
+  { icon: 'tabler:history', title: 'Histórico 360° del cliente', text: 'Gestiones, fechas y comentarios de cada contacto en un solo lugar.' },
+  { icon: 'tabler:api', title: 'Integraciones y API', text: 'Conecta FENIX con tus sistemas y automatiza el flujo de datos.' },
+  { icon: 'tabler:chart-line', title: 'Dashboard en tiempo real', text: 'Contactabilidad, avance e intensidad de tus campañas al instante.' },
+  { icon: 'tabler:address-book', title: 'Gestión centralizada', text: 'Bases de contactos siempre actualizadas y organizadas.' },
+  { icon: 'tabler:robot', title: 'Bots de IA personalizados', text: 'Automatiza tareas repetitivas y libera a tu equipo.' },
+  { icon: 'tabler:stack-2', title: 'Escalable', text: 'Se adapta al tamaño de tu operación y crece contigo.' },
+  { icon: 'tabler:cloud', title: 'En la nube', text: 'Sin instalaciones: tu equipo trabaja desde cualquier lugar.' },
+  { icon: 'tabler:brand-meta', title: 'Formularios web Meta', text: 'Recibe los leads de tus formularios de Facebook e Instagram.' },
+];
+
+const modules = [
+  {
+    id: 'contactos',
+    tab: 'Contactos',
+    icon: 'tabler:user-plus',
+    title: 'Crea contactos de forma rápida y segura',
+    text: 'Ingresa y administra prospectos de ventas y cobranza con todos sus datos clave, y mantén tus bases siempre al día.',
+    bullets: ['RUT, nombre, género y fecha de nacimiento', 'Varios teléfonos y correos por contacto', 'Información precisa para planificar cada campaña'],
+    image: CrearContactoFenix,
+    alt: 'Formulario para agregar un cliente en FENIX',
+  },
+  {
+    id: 'gestion',
+    tab: 'Gestión',
+    icon: 'tabler:user-check',
+    title: 'Gestiona cada contacto con su historial completo',
+    text: 'Consulta y actualiza la información de tus clientes desde un panel centralizado, con todas las gestiones, fechas y comentarios.',
+    bullets: ['Historial detallado de cada interacción', 'Llamada y WhatsApp desde la ficha del cliente', 'Estados y agendamientos para el seguimiento'],
+    image: GestionarFenix,
+    alt: 'Ficha de gestión de un cliente en FENIX',
+  },
+  {
+    id: 'asignaciones',
+    tab: 'Asignaciones',
+    icon: 'tabler:list-check',
+    title: 'Asigna contactos a tus campañas en segundos',
+    text: 'Organiza tu base asignando prospectos según criterios específicos y mantén el control de cada asignación.',
+    bullets: ['Segmentación por criterios', 'Campaña, fecha y cantidad de contactos asignados', 'Reportes asociados a cada asignación'],
+    image: AsignacionFenix,
+    alt: 'Listado de asignaciones de contactos por campaña en FENIX',
+  },
+  {
+    id: 'listas',
+    tab: 'Listas de recorrido',
+    icon: 'tabler:route',
+    title: 'Campañas multicanal desde tus listas de recorrido',
+    text: 'Crea listas directamente desde tus asignaciones y activa acciones masivas con control preciso de cada interacción.',
+    bullets: ['Validación de teléfono e IVR', 'SMS, WhatsApp y mailing masivos', 'Avance y resultados por lista'],
+    image: ListaFenix,
+    alt: 'Listas de recorrido con su tipo de canal y progreso en FENIX',
+  },
+  {
+    id: 'dashboard',
+    tab: 'Dashboard',
+    icon: 'tabler:chart-line',
+    title: 'Tu operación bajo control, en un solo panel',
+    text: 'Visualiza en tiempo real la asignación de tareas, el avance de las gestiones, la contactabilidad y el desempeño de tus campañas.',
+    bullets: ['Toma decisiones con información actualizada', 'Supervisa a tu equipo en segundos', 'Optimiza tus estrategias sobre datos reales'],
+    image: DashboardFenix,
+    alt: 'Dashboard de FENIX con asignación, avance de gestión, contactabilidad e intensidad',
+  },
+];
+
+const clients = [
+  [Santander, 'Santander'],
+  [Falabella, 'Falabella'],
+  [Ripley, 'Ripley'],
+  [Bice, 'Bice'],
+  [Security, 'Security'],
+  [Sura, 'Sura'],
+  [Claro, 'Claro'],
+  [Wom, 'WOM'],
+  [Bupa, 'Bupa'],
+  [ClinicaLasCondes, 'Clínica Las Condes'],
+  [ClinicaUAndes, 'Clínica Universidad de los Andes'],
+  [ClinicaCordillera, 'Clínica Cordillera'],
+  [Cruzverde, 'Cruz Verde'],
+  [Hites, 'Hites'],
+  [Corona, 'Corona'],
+  [Equifax, 'Equifax'],
+  [Sbpay, 'SBpay'],
+  [Vidacamara, 'Vida Cámara'],
+  [Saveseguros, 'Save Seguros'],
+  [Help, 'Help'],
+  [MAF, 'MAF'],
+  [MarubeniCredit, 'Marubeni Credit'],
+  [MundoCreditos, 'Mundo Crédito'],
+  [Regalariza, 'Regulariza'],
+  [GrupoMok, 'Grupo MOK'],
+  [Cevsa, 'Cevsa'],
+  [IACC, 'IACC'],
+  [IPLACEX, 'IPLACEX'],
+  [Aiep, 'AIEP'],
+].map(([img, alt]) => ({ src: (img as ImageMetadata).src, alt: alt as string }));
 ---
 
-<FondoVideo src={FondoFenix.src} />
+<FondoVideo src="/videos/space.mp4" />
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-  <Hero1
-    title="FENIX"
-        subtitle="Contact Center Suite"
-         subsubtitle=" <strong>  Unifica tus canales y simplifica <br/> la gestión de tus contactos. <br/> ¡TODO EN UN SOLO LUGAR! </strong>"
-    actions={[{ variant: 'fancy', target: '_blank', text: 'Prueba Gratis Ahora', href: "https://app.neighbour.cl/register?app=crm" }]}
-    image={{
-      src: HeroImagen,
-      alt: 'FENIX Hero Image',
-    }}
-    image1={{
-      src: HeroImagen1,
-      alt: 'FENIX Hero Image',
-    }}
-    subsubtitle2=" <strong> ¡CONECTA COMUNICA <br/> Y CRECE CON FENIX! </strong>"
-    image2={{
-      src: HeroImagen2,
-      alt: 'FENIX Hero Image',
-    }}
-  >
-    
-  </Hero1>
+  <!-- Hero ****************************************************** -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="lux-orb left-[-12%] top-[10%] h-[30rem] w-[30rem] bg-blue-600/30"></div>
+      <div class="lux-orb lux-orb-slow right-[-10%] top-[40%] h-[28rem] w-[28rem] bg-sky-500/20"></div>
+    </div>
 
-  <!-- Features Widget ************** -->
-  <Features4
-    title="¿Por Qué Elegir Nuestra Plataforma?"
-    subtitle="CRM Fenix ofrece herramientas avanzadas para optimizar <br/> la gestión y supervisión de tus campañas."
-    columns={5}
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-20 lg:grid-cols-12">
+      <div class="fondo-oscuro lg:col-span-5">
+        <div class="flex items-center gap-4">
+          <img src={fenixLogo.src} alt="" width="56" height="67" class="h-16 w-auto object-contain" decoding="async" />
+          <div>
+            <p class="text-4xl font-semibold tracking-[0.14em] text-white font-heading">FENIX</p>
+            <p class="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-sky-200/80">Contact Center Suite</p>
+          </div>
+        </div>
 
-    items={[
+        <h1 class="lux-heading mt-10 text-4xl font-semibold leading-[1.08] tracking-tight md:text-[3.4rem] font-heading">
+          Unifica tus canales y simplifica la gestión de tus contactos
+        </h1>
+        <p class="mt-6 text-lg font-light leading-relaxed text-slate-300">
+          Llamadas, SMS, correo y WhatsApp en una sola plataforma en la nube, con el historial de cada cliente y la
+          supervisión de tus campañas en tiempo real. <strong class="font-medium text-white">Todo en un solo lugar.</strong>
+        </p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={registerURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-700 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+            Prueba gratis ahora
+            <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+          </a>
+          <a href={demoURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/25 transition duration-300 hover:-translate-y-0.5 hover:bg-[#20B357]">
+            <Icon name="tabler:brand-whatsapp" class="h-5 w-5" />
+            Solicita tu demo
+          </a>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap gap-2" aria-label="Canales incluidos">
+          {
+            channels.map((c) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200">
+                <Icon name={c.icon} class="h-4 w-4 text-sky-300" />
+                {c.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="fondo-oscuro relative lg:col-span-7">
+        <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600/40 to-sky-500/10 opacity-60 blur-3xl" aria-hidden="true"></div>
+        <div class="lux-window relative">
+          <div class="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="ml-3 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center text-[0.7rem] text-slate-400">FENIX · Dashboard</span>
+          </div>
+          <Image src={DashboardFenix} alt="Dashboard de FENIX con las métricas de la operación" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 760px, 100vw" class="block h-auto w-full" loading="eager" />
+        </div>
+        <div class="lux-chip lux-float absolute -top-5 left-2 md:-left-6">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sky-400/20 text-sky-300"><Icon name="tabler:headset" class="h-4 w-4" /></span>
+          <span><span class="block text-xs font-medium text-white">Llamada VoIP en curso</span><span class="lux-wave mt-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+        </div>
+        <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 right-4 md:-right-4">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366]/20 text-[#4ade80]"><Icon name="tabler:brand-whatsapp" class="h-4 w-4" /></span>
+          <span><span class="block text-xs font-medium text-white">WhatsApp enviado</span><span class="block text-[0.65rem] text-slate-400">Registrado en el historial</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propuesta de valor -->
+    <div class="relative z-10 mx-auto max-w-7xl px-4 pb-6 md:px-6">
+      <div class="lux-glass grid gap-px overflow-hidden md:grid-cols-3">
+        {
+          values.map((v) => (
+            <div class="flex items-start gap-4 p-6 md:p-7">
+              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/25 to-blue-700/20 text-sky-200 ring-1 ring-inset ring-sky-300/20">
+                <Icon name={v.icon} class="h-5 w-5" />
+              </span>
+              <span>
+                <span class="block text-lg font-semibold text-white">{v.title}</span>
+                <span class="mt-1 block font-light text-slate-300">{v.text}</span>
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Características ******************************************* -->
+  <WidgetWrapper id="caracteristicas" containerClass="max-w-7xl">
+    <Headline
+      tagline="Por qué FENIX"
+      title="Todo lo que tu contact center necesita"
+      subtitle="Herramientas avanzadas para optimizar la gestión y la supervisión de tus campañas de televentas y telecobranzas."
+    />
+    <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
       {
-        title: 'Omnicanal total (Llamadas, SMS, Correo, WhatsApp) ',
-        description:'',
-        icon: iconomnicanal ,
-      },
+        features.map((f) => (
+          <div class="lux-glass lux-glass-hover fondo-oscuro relative p-4 sm:p-6">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/25 to-blue-700/20 text-sky-200 ring-1 ring-inset ring-sky-300/20">
+              <Icon name={f.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 text-[0.95rem] font-semibold leading-snug text-white sm:mt-5 sm:text-base">{f.title}</h3>
+            <p class="mt-2 text-[0.8rem] font-light leading-relaxed text-slate-300 sm:text-sm">{f.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- Módulos (pestañas) ***************************************** -->
+  <WidgetWrapper id="modulos" containerClass="max-w-7xl overflow-visible">
+    <Headline
+      tagline="FENIX Blending"
+      title="Conoce la plataforma por dentro"
+      subtitle="Supervisa, analiza y optimiza tus operaciones con módulos pensados para el día a día de tu equipo."
+    />
+
+    <div data-fenix-tabs>
+      <div class="lux-scroll-x -mx-4 overflow-x-auto px-4 pb-2" >
+        <div role="tablist" aria-label="Módulos de FENIX" class="mx-auto flex w-max gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1.5 backdrop-blur-xl">
+          {
+            modules.map((m, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${m.id}`}
+                aria-controls={`panel-${m.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="fenix-tab inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm text-slate-300 transition hover:text-white"
+              >
+                <Icon name={m.icon} class="h-4 w-4" />
+                {m.tab}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
       {
-        title: 'Llamadas VoIP integradas.',
-        description:'',
-        icon: iconllamadavoip ,
-      },
-      {
-        title: 'Histórico 360° del cliente e interacciones. ',
-        description:'',
-        icon: icon360 ,
-      },
-      {
-        title: 'Integraciones y API.',
-        description:'',
-        icon: iconapi ,
-      },
-      {
-        title: 'Dashboard analítico en tiempo real. ',
-        description:'',
-        icon: icondash ,
-      },
-      {
-        title: 'Gestión centralizada de contactos',
-        description:'',
-        icon: icongestion ,
-      },
-      {
-        title: 'Bots de IA personalizados para automatizar tareas. ',
-        description:'',
-        icon: iconbotsia ,
-      },
-      {
-        title: 'Plataforma escalable a tu necesidad. ',
-        description:'',
-        icon: iconplatform ,
-      },
-      {
-        title: 'Plataforma en una Nube. ',
-        description:'',
-        icon: iconnube ,
-      },
-      {
-        title: 'Formulario web Meta. ',
-        description:'',
-        icon: iconmeta ,
-      },
-      
-      
-    ]}
-  />
-  
+        modules.map((m, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${m.id}`}
+            aria-labelledby={`tab-${m.id}`}
+            hidden={i !== 0}
+            class="fenix-panel mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+          >
+            <div class="lg:col-span-4">
+              <h3 class="lux-heading text-3xl font-semibold leading-[1.15] tracking-tight font-heading">{m.title}</h3>
+              <p class="mt-5 text-lg font-light leading-relaxed text-slate-300">{m.text}</p>
+              <ul class="mt-7 space-y-3">
+                {m.bullets.map((b) => (
+                  <li class="flex items-start gap-3 font-light text-slate-200">
+                    <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-300 ring-1 ring-inset ring-sky-400/30">
+                      <Icon name="tabler:check" class="h-3.5 w-3.5" />
+                    </span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="relative lg:col-span-8">
+              <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-600/30 to-sky-500/10 opacity-60 blur-3xl" aria-hidden="true" />
+              <div class="lux-window relative">
+                <Image src={m.image} alt={m.alt} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 860px, 100vw" class="block h-auto w-full" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
 
-  <!-- Content Widget - Registro **************** -->
-   
-  <!-- video recorrido -->
-  <Contentfenixvideo
-  isAfterContent
- 
-video={{
-    src: videofenix,
-    alt: 'video-fenix',
-  }}
->
-</Contentfenixvideo>
-<!-- video fin -->
+  <!-- Video recorrido ******************************************** -->
+  <WidgetWrapper id="recorrido" containerClass="max-w-6xl">
+    <Headline
+      tagline="Recorrido guiado"
+      title="Hagamos un recorrido por FENIX"
+      subtitle="En pocos minutos, mira cómo tu equipo trabaja con la plataforma de principio a fin."
+    />
+    <div class="relative">
+      <div class="pointer-events-none absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-blue-600/30 to-violet-600/10 opacity-60 blur-3xl" aria-hidden="true"></div>
+      <div class="lux-window relative">
+        <video class="block aspect-video w-full bg-black" controls preload="none" playsinline poster={videoPoster.src}>
+          <source src={videofenix} type="video/mp4" />
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+    </div>
+  </WidgetWrapper>
 
-  <Contentfenix
-    isReversed
-    items={[
-      {
-  title: 'Descubre el poder de una Atención Inteligente con FENIX Blending',
-  description: 'Regístrate y accede a herramientas avanzadas que revolucionan la forma en que gestionas tus contactos, equipos y resultados. Con nuestro módulo de estadísticas en tiempo real, podrás supervisar, analizar y optimizar tus operaciones de televentas y telecobranzas con total precisión. Personaliza reportes, visualiza gestiones clave y descarga informes diseñados para adaptarse a las necesidades reales de tu negocio. <br/><br/> &#x1F449; <b> ¡Activa tu cuenta hoy y lleva tu atención al siguiente nivel! </b> ',
-  
-},
-    ]}
-    image={{
-      src: RegistroFenix,
-      alt: 'Registro en FENIX',
-    }}
-  >
-  </Contentfenix>
-
-  <!-- Content Widget - Dashboard **************** -->
-  <Contentfenix
-    isAfterContent
-    items={[
-      {
-        title: 'Descubre tu Dashboard Personalizado',
-        description:
-          'Una vez registrado experimenta tu trabajo, bajo control total. Con el Dashboard Personalizado de FENIX, visualiza métricas clave en tiempo real: Asignación de tareas, avance de gestiones, contactabilidad y desempeño de campañas.  <br/><br/> <b> &#x1F4A1; ¡Toma decisiones rápidas y efectivas con información precisa y actualizada! </b> <br/><br/> &#x2714;  Optimiza tus estrategias <br/> &#x2714;  Supervisa tu equipo en segundos <br/> &#x2714;   Todo al alcance de un solo panel ',
-        icon: 'tabler:chart-line',
-      },
-    ]}
-    image={{
-      src: DashboardFenix,
-      alt: 'Dashboard de FENIX',
-    }}
-  >
-  </Contentfenix>
-
-  <!-- Content Widget - Crear Contacto **************** -->
-
-  <Contentfenix
-    isReversed
-    items={[
-      {
-        title: 'Crea Contactos Manualmente con Facilidad',
-        description:
-          'Con FENIX, puedes ingresar y administrar tus contactos o prospectos de ventas y cobranza de forma manual, rápida y segura. Agrega datos clave como RUT, nombre, apellidos, género, fecha de nacimiento, teléfono y correo electrónico. Mantén tus bases actualizadas y personalizadas, asegurando la información precisa que necesitas para planificar y ejecutar estrategias efectivas de contacto. Registrate y empieza a construir una base de datos sólida y optimizada. <br/><br/> <b> &#x1F4CB; ¡Gestiona de manera eficiente hoy mismo! </b> ',
-        icon: 'tabler:user-plus',
-      },
-    ]}
-    image={{
-      src: CrearContactoFenix,
-      alt: 'Crear Contacto en FENIX',
-    }}
-  >
-  </Contentfenix>
-
-  <!-- Content Widget - Gestionar **************** -->
-
-  <Contentfenix
-    isAfterContent
-    items={[
-      {
-        title: 'Gestiona tus Contactos de Manera Eficiente',
-        description:
-          'Con FENIX, acceder y administrar la información de tus clientes nunca fue tan fácil. Consulta y actualiza datos clave como RUT, nombre, estado, teléfono, correo y mucho más, todo desde un panel intuitivo y centralizado. Visualiza el historial completo de gestiones, fechas de contacto y comentarios realizados, lo que te permite llevar un seguimiento detallado de cada interacción. Mantén tu base de datos siempre actualizada y toma decisiones con información precisa. <br/><br/> <b> &#x1F4BC; ¡Optimiza tu gestión comercial ahora! </b>',
-        icon: 'tabler:user-check',
-      },
-    ]}
-    image={{
-      src: GestionarFenix,
-      alt: 'Gestionar Contactos en FENIX',
-    }}
-  >
-  </Contentfenix>
-
-
-  <!-- Content Widget - Teleoperador **************** -->
-  <Contentfenix
-    isReversed
-    items={[
-      {
-        title: 'Crea y Gestiona Asignaciones de Contactos',
-        description:
-          'Con FENIX, asignar contactos a tus campañas es simple, rápido y eficiente. Organiza tu base de datos asignando prospectos según criterios específicos y gestiona cada asignación con total control. Visualiza detalles clave como el nombre de la campaña, fecha de creación, cantidad de contactos asignados y reportes asociados. Optimiza tus operaciones segmentando mejor y manteniendo el control sobre cada etapa del proceso. <br/><br/> <b> &#x1F4C8; ¡Empieza hoy y gestiona tus campañas con mayor precisión y orden! </b>',
-        icon: 'tabler:list-check',
-      },
-    ]}
-    image={{
-      src: AsignacionFenix,
-      alt: 'Asignación de Contactos en FENIX',
-    }}
-  >
-  </Contentfenix>
-    <!-- Content Widget - Estadísticas **************** -->
-    <Contentfenix
-    isAfterContent
-    items={[
-      {
-        title: 'Listas de Recorrido Dinámica',
-        description: "Con FENIX, puedes crear y gestionar listas de recorrido directamente desde tus asignaciones, facilitando la ejecución de campañas multicanal. Activa acciones como validación de teléfono, IVR, SMS, WhatsApp o mailing masivos, y mantén un control preciso sobre cada interacción. Estas listas te permiten organizar tu operación de forma estratégica, personalizar la comunicación con tus clientes y mejorar significativamente la eficiencia de tus campañas. <br/><br/> <b> &#x1F4CA; ¡Segmenta, automatiza y contacta con impacto! </b> ",
-        icon: 'tabler:database',
-      },
-    ]}
-    image={{
-      src: ListaFenix,
-      alt: 'FENIX ListaFenix',
-    }}
-  >
- 
-  </Contentfenix>
-
-
-    <!-- Content Widget - Teleoperador **************** -->
-
-  <!-- <Content
-    isReversed
-    items={[
-      {
-        title: 'Módulo de Auditorias',
-        description:
-          'Auditoria de ventas es un proceso crítico que asegura la precisión y la integridad de los registros de ventas de una empresa. Se compone de tres componentes clave: la administración de perfiles de auditor, el control y la validación de ventas en tiempo real, y la recuperación de ventas y la descarga de grabaciones. Es importante administrar cuidadosamente los perfiles de auditor para garantizar el acceso solo a personas autorizadas, validar las transacciones en tiempo real y recuperar grabaciones para resolver problemas y disputas de manera eficiente.',
-        icon: 'tabler:headset',
-      },
-    ]}
-    video={{
-      src: AuditoriaVideo,
-      type: 'video/mp4',
-    }}
-  >
-
-  </Content>-->
-
-  <!-- CallToAction Widget *********** -->
-
-<div class="flex mx-auto max-w-7xl">
-  <CallToAction
-  actions={[
-    {
-      variant: 'whatsapp',
-      text: 'Solicita tu DEMO',
-      phone: '56963238857'
-    },
-  ]}
->
-  <Fragment slot="title">Descubre todo lo que FENIX tiene para ofrecer</Fragment>
-
-  <Fragment slot="subtitle">
-    Optimiza la gestión de tu contactos con nuestra suite <br /> completa de herramientas y funcionalidades avanzadas.
-  </Fragment>
-  <Fragment slot="boton">
-  </Fragment>
-    <Fragment slot="imagen">
-      <img class="w-32 ml-32" src={Crmfenix.src} alt="FENIX CRM" />
-    </Fragment>
-
-</CallToAction>
-
-
-<Formulariocontacto/>
-</div>
-
-<div class="mx-auto w-full bg-blue-500 bg-opacity-30 mb-16 mt-16 px-15">
+  <!-- Clientes *************************************************** -->
   <Brands
-  title="Instituciones que Confían en Fénix"
-  subtitle="En Fénix Contact Center Suite, colaboramos con estas organizaciones para optimizar su infraestructura tecnológica y administrativa."
-  icons={[]}
-  images={[
-    {
-      src: Santander.src,
-      alt: 'Santander',
-    },
-    {
-      src: Regalariza.src,
-      alt: 'Regalariza',
-    },
-    {
-      src: MundoCreditos.src,
-      alt: 'MundoCreditos',
-    },
-    {
-      src: MarubeniCredit.src,
-      alt: 'MarubeniCredit',
-    },
-    {
-      src: MAF.src,
-      alt: 'MAF',
-    },
-    {
-      src: IACC.src,
-      alt: 'IACC',
-    },
-    {
-      src: IPLACEX.src,
-      alt: 'IPLACEX',
-    },
-    {
-      src: GrupoMok.src,
-      alt: 'GrupoMok',
-    },
-    {
-      src: Falabella.src,
-      alt: 'Falabella',
-    },
-    {
-      src: ClinicaLasCondes.src,
-      alt: 'ClinicaLasCondes',
-    },
-    {
-      src: ClinicaCordillera.src,
-      alt: 'ClinicaCordillera',
-    },
-    {
-      src: Clinica_U_de_los_andes.src,
-      alt: 'Clinica_U_de_los_andes',
-    },
-    {
-      src: Wom.src,
-      alt: 'Wom',
-    },
-    {
-      src: Bupa.src,
-      alt: 'Bupa',
-    },
-    {
-      src: Cevsa.src,
-      alt: 'Cevsa',
-    },
-  ]}
-/>
+    title="Instituciones que confían en FENIX"
+    subtitle="Bancos, retail, salud, seguros y educación gestionan sus contactos con FENIX."
+    images={clients}
+  />
 
-
-<Brands2
-  
-  icons={[]}
-  images={[
-    {
-      src: Bice.src,
-      alt: 'Bice',
-    },
-    {
-      src: Ripley.src,
-      alt: 'Ripley',
-    },
-    {
-      src: Sura.src,
-      alt: 'Sura',
-    },
-    {
-      src: Help.src,
-      alt: 'help',
-    },
-    {
-      src: Sbpay.src,
-      alt: 'SBpay',
-    },
-    {
-      src: Cruzverde.src,
-      alt: 'Cruzverde',
-    },
-    {
-      src: Claro.src,
-      alt: 'Claro',
-    },
-    {
-      src: Vidacamara.src,
-      alt: 'Vidacamara',
-    },
-    {
-      src: Saveseguros.src,
-      alt: 'Saveseguros',
-    },
-    {
-      src: Hites.src,
-      alt: 'hites',
-    },
-    {
-      src: Corona.src,
-      alt: 'Corona',
-    },
-    {
-      src: Security.src,
-      alt: 'Security',
-    },
-    {
-      src: Equifax.src,
-      alt: 'Equifax',
-    },
-    {
-      src: Aiep.src,
-      alt: 'Aiep',
-    },
-  ]}
-/>
-</div>
+  <!-- CTA + formulario ******************************************* -->
+  <WidgetWrapper id="contacto-fenix" containerClass="max-w-6xl">
+    <div class="lux-glass relative grid items-center gap-10 overflow-hidden p-5 sm:p-8 md:p-12 lg:grid-cols-2">
+      <div class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-600/30 blur-3xl" aria-hidden="true"></div>
+      <div class="relative">
+        <img src={fenixLogo.src} alt="" width="64" height="77" class="h-20 w-auto object-contain" loading="lazy" decoding="async" />
+        <h2 class="lux-heading mt-6 text-3xl font-semibold leading-tight tracking-tight md:text-[2.5rem] font-heading">
+          Descubre todo lo que FENIX tiene para ofrecer
+        </h2>
+        <p class="mt-5 text-lg font-light leading-relaxed text-slate-300">
+          Te mostramos la plataforma con tu propia operación en mente. Déjanos tus datos y un especialista te contactará.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={demoURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/25 transition duration-300 hover:-translate-y-0.5 hover:bg-[#20B357]">
+            <Icon name="tabler:brand-whatsapp" class="h-5 w-5" />
+            Solicita tu demo
+          </a>
+          <a href={registerURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+            Prueba gratis
+            <Icon name="tabler:chevron-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <Formulariocontacto />
+      </div>
+    </div>
+  </WidgetWrapper>
 </Layout>
+
+<style>
+  .fenix-tab[aria-selected='true'] {
+    background-image: linear-gradient(to right, rgb(14 165 233), rgb(29 78 216));
+    color: #fff;
+    box-shadow: 0 8px 24px -8px rgb(29 78 216 / 0.7);
+  }
+  /* .grid ganaría al atributo hidden: lo forzamos */
+  .fenix-panel[hidden] {
+    display: none;
+  }
+  .lux-scroll-x {
+    scrollbar-width: none;
+  }
+  .lux-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  // Pestañas accesibles de los módulos (flechas, Inicio y Fin)
+  document.querySelectorAll<HTMLElement>('[data-fenix-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        select(tabs[(keys[e.key] + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+</script>
