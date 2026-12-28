@@ -27,3 +27,5 @@ pnpm-lock.yaml
 # editor swap files
 *.swp
 *.swo
+.vercel
+.env*
