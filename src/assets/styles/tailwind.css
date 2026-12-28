@@ -39,12 +39,6 @@
     height: 100%;
   }
 
-  .bg-slider1-neighbour {
-    background-image: url('~/assets/images/slider_1.mp4');
-    background-size: cover;
-    background-position: center;
-  }
-
   /* Parallax video or image container styling */
   .parallax-container {
     position: fixed;
