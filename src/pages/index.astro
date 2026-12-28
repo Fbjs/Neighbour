@@ -1,19 +1,12 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import HeroCarousel from '~/components/widgets/HeroCarousel.astro';
 import Note from '~/components/widgets/Note.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
-import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Slider from '~/components/widgets/Slider.astro';
-import image2 from '~/assets/images/FENIX_contact_center.png';
-import ContactForm from '~/components/widgets/ContactForm.astro';
 import Brands from '~/components/widgets/Brands.astro';
 import Button from '~/components/ui/Button.astro';
 import Santander from '~/assets/images/Santander.jpg';
@@ -60,9 +53,13 @@ const metadata = {
 
   <Note />
 
+  <!-- Productos propios: Neighbour Market y Sofía -->
+  <ProductShowcase />
+
   <!-- Features Widget *************** -->
   <Features
     id="features"
+    columns={3}
     tagline="Servicios"
     title="Lo que ofrecemos en Neighbour Technology"
     subtitle="Metodología centrada en la mejora continua, la sinergia y la creatividad colaborativa para optimizar recursos y crear herramientas digitales innovadoras."
@@ -290,7 +287,7 @@ const metadata = {
         {
           variant: 'primary',
           text: 'Solicita más información',
-          href: 'mailto:admintrador@neighbour.cl',
+          href: 'mailto:administrador@neighbour.cl',
           icon: 'tabler:mail',
         },
       ]}
@@ -304,7 +301,7 @@ const metadata = {
       </Fragment>
 
       <Fragment slot="boton">
-        <Button variant="whatsapp" text="Cotiza tu Proyecto" phone="5696238857" / >
+        <Button variant="whatsapp" text="Cotiza tu Proyecto" phone="56963238857" / >
       </Fragment>
 
       

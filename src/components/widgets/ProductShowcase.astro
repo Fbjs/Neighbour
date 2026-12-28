@@ -1,0 +1,211 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import marketLogo from '~/assets/images/products/neighbour-market-logo.png';
+import sofiaLogo from '~/assets/images/products/sofia-logo.svg';
+import sofiaPanel from '~/assets/images/products/sofia-panel.jpg';
+import sofiaAvatar from '~/assets/images/products/sofia-avatar.webp';
+
+export interface Props {
+  id?: string;
+}
+
+const { id = 'productos' } = Astro.props;
+
+const market = {
+  name: 'Neighbour Market',
+  tagline: 'Punto de venta e inventario para pymes',
+  title: 'Vende, cotiza y controla tu inventario en un solo lugar',
+  description:
+    'Sistema de gestión en la nube para pymes y comercio de barrio. Funciona desde el navegador, sin instalar nada.',
+  features: [
+    'Caja y punto de venta con lector de código de barras',
+    'Boletas y facturas electrónicas (SII)',
+    'Cotizaciones en PDF que pasan a orden de venta con un clic',
+    'Inventario con kardex, stock valorizado y etiquetas',
+  ],
+  badge: '15 días gratis · sin tarjeta',
+  primary: { text: 'Conoce Neighbour Market', href: 'https://market.neighbour.cl/' },
+  secondary: { text: 'Crear mi tienda', href: 'https://market.neighbour.cl/registro' },
+};
+
+const sofia = {
+  name: 'Sofía',
+  tagline: 'Asistente virtual con IA hecha en Chile',
+  title: 'Tu asistente virtual que llama, escribe y agenda por ti',
+  description:
+    'Sofía atiende 24/7 por llamada, WhatsApp, notas de voz y correo, con una sola conversación por cliente aunque cambie de canal.',
+  features: [
+    'Agenda citas y envía recordatorios',
+    'Vende, cobra con respeto y aplica encuestas',
+    'Servicio al cliente y recepción de llamadas',
+    'Panel con transcripción y resultado de cada conversación',
+  ],
+  badge: 'Demo guiada',
+  primary: { text: 'Conoce a Sofía', href: 'https://sofia.neighbour.cl/' },
+  secondary: { text: 'Pide tu demo', href: 'https://sofia.neighbour.cl/#demo' },
+};
+
+// Ilustración de la caja de Neighbour Market (no es una captura real)
+const cart = [
+  { name: 'Arroz grado 1 · 1 kg', qty: 2, price: '$2.580' },
+  { name: 'Aceite maravilla · 1 L', qty: 1, price: '$2.990' },
+  { name: 'Bebida 1,5 L', qty: 3, price: '$4.470' },
+  { name: 'Pan de molde', qty: 1, price: '$2.440' },
+];
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl overflow-visible">
+  <!-- Orbes de luz -->
+  <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <div class="lux-orb left-[-10%] top-[18%] h-[28rem] w-[28rem] bg-violet-600/25"></div>
+    <div class="lux-orb lux-orb-slow right-[-8%] top-[58%] h-[30rem] w-[30rem] bg-cyan-500/20"></div>
+  </div>
+
+  <div class="relative z-10">
+  <Headline
+    tagline="Nuestros productos"
+    title="Software propio, hecho por Neighbour"
+    subtitle="Además de desarrollar a medida, creamos productos listos para usar que resuelven la operación diaria de tu negocio."
+  />
+
+  <div class="mt-4 space-y-20 md:space-y-28">
+    {
+      [market, sofia].map((p, i) => (
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <!-- Texto -->
+          <div class:list={['fondo-oscuro lg:col-span-5', i % 2 === 1 && 'lg:order-2']}>
+            <div class="flex flex-wrap items-center gap-4">
+              {p === market ? (
+                <img src={marketLogo.src} alt="Neighbour Market" width={marketLogo.width} height={marketLogo.height} class="h-11 md:h-12 w-auto shrink-0 object-contain" loading="lazy" decoding="async" />
+              ) : (
+                <span class="flex shrink-0 items-center gap-3">
+                  <img src={sofiaLogo.src} alt="" width="56" height="56" class="h-12 md:h-14 w-auto" loading="lazy" decoding="async" />
+                  <span class="text-3xl font-semibold tracking-tight text-white font-heading">Sofía</span>
+                </span>
+              )}
+              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-slate-300">
+                {p.badge}
+              </span>
+            </div>
+
+            <p class="mt-8 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-indigo-200/80">{p.tagline}</p>
+            <h3 class="lux-heading mt-3 text-3xl md:text-[2.5rem] font-semibold leading-[1.12] tracking-tight font-heading">{p.title}</h3>
+            <p class="mt-5 text-lg font-light leading-relaxed text-slate-300">{p.description}</p>
+
+            <ul class="mt-8 space-y-3">
+              {p.features.map((f) => (
+                <li class="flex items-start gap-3 font-light text-slate-200">
+                  <span class:list={['mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ring-1 ring-inset', p === market ? 'bg-violet-500/15 ring-violet-400/30 text-violet-300' : 'bg-cyan-500/15 ring-cyan-400/30 text-cyan-300']}>
+                    <Icon name="tabler:check" class="h-3.5 w-3.5" />
+                  </span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href={p.primary.href}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl',
+                  p === market ? 'from-violet-500 to-indigo-500' : 'from-cyan-400 to-blue-500',
+                ]}
+              >
+                {p.primary.text}
+                <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+              </a>
+              <a href={p.secondary.href} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+                {p.secondary.text}
+                <Icon name="tabler:chevron-right" class="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class:list={['fondo-oscuro relative lg:col-span-7', i % 2 === 1 && 'lg:order-1']}>
+            <div class:list={['pointer-events-none absolute -inset-6 rounded-[2.5rem] blur-3xl opacity-60', p === market ? 'bg-gradient-to-br from-violet-600/40 to-indigo-600/10' : 'bg-gradient-to-br from-cyan-500/35 to-blue-600/10']} aria-hidden="true"></div>
+
+            <!-- Ventana tipo navegador -->
+            <div class="lux-window relative">
+              <div class="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="ml-3 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center text-[0.7rem] text-slate-400">
+                  {p === market ? 'tunegocio.neighbour.cl/caja' : 'sofia.neighbour.cl/app'}
+                </span>
+              </div>
+
+              {p === market ? (
+                <div class="grid gap-4 p-4 md:grid-cols-5 md:p-5" role="img" aria-label="Ilustración de la caja de Neighbour Market">
+                  <div class="md:col-span-3">
+                    <div class="flex items-center gap-2 rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-slate-400 ring-1 ring-inset ring-white/5">
+                      <Icon name="tabler:barcode" class="h-4 w-4 text-violet-300" />
+                      Escanea o busca un producto…
+                    </div>
+                    <ul class="mt-3 divide-y divide-white/5">
+                      {cart.map((it) => (
+                        <li class="flex items-center justify-between gap-3 py-2.5 text-sm">
+                          <span class="truncate text-slate-200">{it.name}</span>
+                          <span class="flex shrink-0 items-center gap-4">
+                            <span class="rounded bg-white/[0.06] px-1.5 text-xs text-slate-400">×{it.qty}</span>
+                            <span class="w-16 text-right tabular-nums text-slate-100">{it.price}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="flex flex-col rounded-xl bg-gradient-to-b from-violet-500/15 to-indigo-500/5 p-4 ring-1 ring-inset ring-violet-300/15 md:col-span-2">
+                    <span class="text-[0.65rem] uppercase tracking-[0.2em] text-violet-200/80">Total</span>
+                    <span class="mt-1 text-3xl font-semibold tabular-nums text-white">$12.480</span>
+                    <div class="mt-4 grid grid-cols-2 gap-2 text-[0.7rem] text-slate-300">
+                      {['Efectivo', 'Débito', 'Crédito', 'Transferencia'].map((m, k) => (
+                        <span class:list={['rounded-md px-2 py-1.5 text-center ring-1 ring-inset', k === 1 ? 'bg-violet-500/25 ring-violet-300/40 text-white' : 'bg-white/[0.04] ring-white/10']}>{m}</span>
+                      ))}
+                    </div>
+                    <span class="mt-auto pt-4">
+                      <span class="block rounded-lg bg-gradient-to-r from-violet-500 to-indigo-500 py-2 text-center text-sm font-medium text-white">Emitir boleta</span>
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <Image src={sofiaPanel} alt="Panel de Sofía: detalle de una conversación con resumen, datos capturados y transcripción" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 720px, 100vw" class="block w-full h-auto" loading="lazy" />
+              )}
+            </div>
+
+            <!-- Chips flotantes -->
+            {p === market ? (
+              <>
+                <div class="lux-chip lux-float absolute left-2 -top-5 md:-left-6">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300"><Icon name="tabler:receipt" class="h-4 w-4" /></span>
+                  <span><span class="block text-xs font-medium text-white">Boleta electrónica emitida</span><span class="block text-[0.65rem] text-slate-400">Enviada al SII</span></span>
+                </div>
+                <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 right-4 md:-right-4">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-400/20 text-violet-300"><Icon name="tabler:packages" class="h-4 w-4" /></span>
+                  <span><span class="block text-xs font-medium text-white">Stock actualizado</span><span class="block text-[0.65rem] text-slate-400">Kardex al día</span></span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div class="lux-chip lux-float absolute right-2 -top-5 md:-right-6">
+                  <img src={sofiaAvatar.src} alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-cyan-400/50" loading="lazy" />
+                  <span><span class="block text-xs font-medium text-white">Sofía · en llamada</span><span class="lux-wave mt-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+                </div>
+                <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 left-4 md:-left-6">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400/20 text-cyan-300"><Icon name="tabler:calendar-check" class="h-4 w-4" /></span>
+                  <span><span class="block text-xs font-medium text-white">Reunión agendada</span><span class="block text-[0.65rem] text-slate-400">Confirmación enviada por WhatsApp</span></span>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  </div>
+</WidgetWrapper>

@@ -19,16 +19,16 @@ const {
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`brand-container max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  <div class="text-center mb-6 text-blue-900">
+  <div class="text-center mb-6 text-white">
     <div class="brand-title">
       <Headline title={title} />
     </div>
     <div class="brand-subtitle  ">
-      <p class="text-black-900 text-lg font-bold" > {subtitle} </p>
+      <p class="text-gray-100 text-lg max-w-3xl mx-auto">{subtitle}</p>
     </div>
   </div>
   
-  <div class="overflow-hidden relative brand-img">
+  <div class="overflow-hidden relative brand-img py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
     <div id="carouselTrack" class="brand-container flex whitespace-nowrap">
       {icons && icons.map((icon) => (
           <div class="flex items-center justify-center mx-6">
@@ -37,8 +37,8 @@ const {
       ))}
       {images && images.map((image) => (
         image.src && (
-        <div class="flex items-center justify-center mx-4">
-            <Image src={image.src} alt={image.alt || ''} class="max-w-[150px] w-40" />
+        <div class="brand-chip mx-3 flex h-20 w-44 shrink-0 items-center justify-center rounded-xl bg-white/95 ring-1 ring-white/20 shadow-lg shadow-black/30">
+            <Image src={image.src} alt={image.alt || ''} class="max-h-12 w-auto max-w-[140px] object-contain" />
           </div>
         )
       ))}
@@ -50,8 +50,8 @@ const {
       ))}
       {images && images.map((image) => (
         image.src && (
-        <div class="flex items-center justify-center mx-4">
-            <Image src={image.src} alt={image.alt || ''} class="max-w-[150px] h-auto" />
+        <div class="brand-chip mx-3 flex h-20 w-44 shrink-0 items-center justify-center rounded-xl bg-white/95 ring-1 ring-white/20 shadow-lg shadow-black/30">
+            <Image src={image.src} alt={image.alt || ''} class="max-h-12 w-auto max-w-[140px] object-contain" />
           </div>
         )
       ))}
@@ -75,7 +75,7 @@ const {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 9px;
+    padding: 12px;
     transition: transform 0.3s ease;
   }
 

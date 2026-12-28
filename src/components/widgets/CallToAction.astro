@@ -28,8 +28,9 @@ const {
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   
   <div
-    class="max-w-3xl mx-auto text-center p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600 bg-blue-50 dark:bg-dark dark:bg-opacity-70 hl-tag"
+    class="lux-glass relative overflow-hidden max-w-4xl mx-auto text-center px-6 py-12 md:px-16 md:py-16 hl-tag"
   >
+    <div class="pointer-events-none absolute -top-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/30 via-violet-600/30 to-fuchsia-600/20 blur-3xl" aria-hidden="true"></div>
     <Headline
       tagline={tagline}
       classes={{

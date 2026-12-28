@@ -31,6 +31,17 @@ const isVideo = src.endsWith(".mp4") || src.endsWith(".webm");
     object-fit: cover;
     transform: translate(-50%, -50%);
   }
+
+  /* Velo para calmar el video y dar profundidad */
+  .media-fondo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(3, 6, 32, 0.25) 0%, rgba(3, 6, 32, 0.8) 70%),
+      linear-gradient(180deg, rgba(3, 6, 32, 0.45) 0%, rgba(3, 6, 32, 0.7) 100%);
+    pointer-events: none;
+  }
 </style>
 
 <div class="media-fondo">

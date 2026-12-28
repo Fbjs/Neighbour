@@ -43,6 +43,14 @@ export const headerData = {
       text: 'Productos',
       links: [
         {
+          text: 'Neighbour Market',
+          href: 'https://market.neighbour.cl/',
+        },
+        {
+          text: 'Sofía · Asistente IA',
+          href: 'https://sofia.neighbour.cl/',
+        },
+        {
           text: 'Canales Digitales',
           href: '/product/canales-digitales',
         },
@@ -94,6 +102,14 @@ export const footerData = {
       title: 'Productos',
       links: [
         {
+          text: 'Neighbour Market',
+          href: 'https://market.neighbour.cl/',
+        },
+        {
+          text: 'Sofía',
+          href: 'https://sofia.neighbour.cl/',
+        },
+        {
           text: 'Canales Digitales',
           href: '/product/canales-digitales',
         },
@@ -102,7 +118,7 @@ export const footerData = {
           href: '/product/fenix',
         },
         {
-          text: 'ERP hydra',
+          text: 'ERP Hydra',
           href: '/product/erp',
         },
         

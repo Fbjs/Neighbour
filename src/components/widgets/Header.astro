@@ -52,7 +52,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 <header
   class:list={[
     { sticky: isSticky, relative: !isSticky, dark: isDark },
-    'top-0 z-40 bg-dark z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
+    'top-0 z-40 bg-dark md:bg-[#030620]/70 md:backdrop-blur-xl z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
   ]}
   {...isSticky ? { 'data-aw-sticky-header': true } : {}}
   {...id ? { id } : {}}
@@ -96,12 +96,12 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                     {text}{' '}
                     <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
                   </button>
-                  <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
+                  <ul class="dropdown-menu md:backdrop-blur-xl dark:md:bg-[#0a0f2e]/95 md:rounded-xl md:ring-1 md:ring-white/10 md:py-2 md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[230px] md:shadow-2xl md:shadow-black/50">
                     {links.map(({ text: text2, href: href2 }) => (
                       <li>
                         <a
                           class:list={[
-                            'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
+                            'md:mx-2 md:rounded-lg md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:md:hover:bg-white/5 py-2 px-4 block whitespace-no-wrap transition-colors',
                             { 'aw-link-active': href2 === currentPath },
                           ]}
                           href={href2}

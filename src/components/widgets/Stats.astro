@@ -16,23 +16,23 @@ const {
 } = Astro.props;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto fondo-oscuro bg-dark bg-opacity-70 my-10 rounded-xl ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto fondo-oscuro lux-glass my-10 md:py-14 ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} />
   <div class="flex flex-wrap justify-center -m-4 text-center">
     {
       stats &&
         stats.map(({ amount, title, icon, symbol }) => (
-          <div class="p-4 md:w-1/4 sm:w-1/2 w-full min-w-[220px] text-center md:border-r md:last:border-none dark:md:border-slate-500">
+          <div class="p-4 md:w-1/4 sm:w-1/2 w-full min-w-[220px] text-center md:border-r md:last:border-none md:border-white/10">
             {icon && (
               <div class="flex items-center justify-center mx-auto mb-4 text-primary">
                 <Icon name={icon} class="w-10 h-10" />
               </div>
             )}
-            <div class="font-heading text-primary text-[2.6rem] font-bold dark:text-white lg:text-5xl xl:text-6xl">
+            <div class="lux-heading font-heading text-[2.6rem] font-semibold tracking-tight lg:text-5xl xl:text-6xl">
               <span class="counter" data-target={amount.replace('+', '').replace('%', '')}>0</span>{symbol}
             </div>
             {title && (
-              <div class="text-sm font-medium uppercase tracking-widest text-gray-800 dark:text-slate-400 lg:text-base">
+              <div class="mt-2 text-xs font-medium uppercase tracking-[0.22em] text-slate-400">
                 {title}
               </div>
             )}
