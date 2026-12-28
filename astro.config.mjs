@@ -4,11 +4,11 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import icon from 'astro-icon';
 import compress from 'astro-compress';
+import { unified } from '@astrojs/markdown-remark';
 
 import astrowind from './vendor/integration';
 
@@ -26,6 +26,8 @@ const whenExternalScripts = (items = []) =>
 
 export default defineConfig({
   output: 'static',
+  // Astro 7 cambió el valor por defecto a 'jsx' (elimina espacios entre elementos en línea)
+  compressHTML: true,
 
   redirects: {
     '/services/hosting': '/services/hosting-y-datacenter',
@@ -33,9 +35,6 @@ export default defineConfig({
   },
 
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap(),
     mdx(),
     icon({
@@ -85,11 +84,18 @@ export default defineConfig({
   },
 
   markdown: {
-    remarkPlugins: [readingTimeRemarkPlugin],
-    rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
+    // Astro 7 usa Sätteri por defecto; mantenemos remark/rehype por los plugins propios
+    processor: unified({
+      remarkPlugins: [readingTimeRemarkPlugin],
+      rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
+    }),
   },
 
   vite: {
+    build: {
+      // Vite 8 minifica con Lightning CSS: fijamos navegadores para conservar prefijos necesarios
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
     resolve: {
       alias: {
         '~': path.resolve(__dirname, './src'),
