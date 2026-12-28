@@ -7,6 +7,8 @@ import marketLogo from '~/assets/images/products/neighbour-market-logo.png';
 import sofiaLogo from '~/assets/images/products/sofia-logo.svg';
 import sofiaPanel from '~/assets/images/products/sofia-panel.jpg';
 import sofiaAvatar from '~/assets/images/products/sofia-avatar.webp';
+import fenixLogo from '~/assets/images/crmfenix.png';
+import fenixDashboard from '~/assets/images/DashboardFenix.png';
 
 export interface Props {
   id?: string;
@@ -48,6 +50,36 @@ const sofia = {
   secondary: { text: 'Pide tu demo', href: 'https://sofia.neighbour.cl/#demo' },
 };
 
+const fenix = {
+  name: 'FENIX',
+  tagline: 'Contact center omnicanal',
+  title: 'Todos tus canales de contacto en una sola plataforma',
+  description:
+    'Unifica llamadas, SMS, correo y WhatsApp, supervisa a tu equipo y mide tus campañas en tiempo real, con el historial completo de cada cliente.',
+  features: [
+    'Omnicanal: llamadas VoIP, SMS, correo y WhatsApp',
+    'Histórico 360° del cliente y de cada interacción',
+    'Dashboard en tiempo real, asignaciones y auditorías',
+    'Bots de IA, API e integración con formularios de Meta',
+  ],
+  badge: 'Para empresas',
+  primary: { text: 'Conoce FENIX', href: '/product/fenix' },
+  secondary: {
+    text: 'Solicita tu demo',
+    href: `https://wa.me/56963238857?text=${encodeURIComponent('Hola, quiero una demo de FENIX Contact Center Suite')}`,
+  },
+};
+
+// Colores de acento por producto
+const accent = (p: typeof market) =>
+  p === market
+    ? { check: 'bg-violet-500/15 ring-violet-400/30 text-violet-300', button: 'from-violet-500 to-indigo-500', glow: 'bg-gradient-to-br from-violet-600/40 to-indigo-600/10' }
+    : p === sofia
+      ? { check: 'bg-cyan-500/15 ring-cyan-400/30 text-cyan-300', button: 'from-cyan-400 to-blue-500', glow: 'bg-gradient-to-br from-cyan-500/35 to-blue-600/10' }
+      : { check: 'bg-sky-500/15 ring-sky-400/30 text-sky-300', button: 'from-sky-500 to-blue-700', glow: 'bg-gradient-to-br from-blue-600/40 to-sky-500/10' };
+
+const external = (href: string) => href.startsWith('http');
+
 // Ilustración de la caja de Neighbour Market (no es una captura real)
 const cart = [
   { name: 'Arroz grado 1 · 1 kg', qty: 2, price: '$2.580' },
@@ -68,17 +100,22 @@ const cart = [
   <Headline
     tagline="Nuestros productos"
     title="Software propio, hecho por Neighbour"
-    subtitle="Además de desarrollar a medida, creamos productos listos para usar que resuelven la operación diaria de tu negocio."
+    subtitle="Además de desarrollar a medida, creamos productos listos para usar: desde la caja de una pyme hasta el contact center de una gran empresa."
   />
 
   <div class="mt-4 space-y-20 md:space-y-28">
     {
-      [market, sofia].map((p, i) => (
+      [market, sofia, fenix].map((p, i) => (
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <!-- Texto -->
           <div class:list={['fondo-oscuro lg:col-span-5', i % 2 === 1 && 'lg:order-2']}>
             <div class="flex flex-wrap items-center gap-4">
-              {p === market ? (
+              {p === fenix ? (
+                <span class="flex shrink-0 items-center gap-3">
+                  <img src={fenixLogo.src} alt="" width="48" height="58" class="h-14 w-auto object-contain" loading="lazy" decoding="async" />
+                  <span class="text-3xl font-semibold tracking-[0.12em] text-white font-heading">FENIX</span>
+                </span>
+              ) : p === market ? (
                 <img src={marketLogo.src} alt="Neighbour Market" width={marketLogo.width} height={marketLogo.height} class="h-11 md:h-12 w-auto shrink-0 object-contain" loading="lazy" decoding="async" />
               ) : (
                 <span class="flex shrink-0 items-center gap-3">
@@ -98,7 +135,7 @@ const cart = [
             <ul class="mt-8 space-y-3">
               {p.features.map((f) => (
                 <li class="flex items-start gap-3 font-light text-slate-200">
-                  <span class:list={['mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ring-1 ring-inset', p === market ? 'bg-violet-500/15 ring-violet-400/30 text-violet-300' : 'bg-cyan-500/15 ring-cyan-400/30 text-cyan-300']}>
+                  <span class:list={['mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ring-1 ring-inset', accent(p).check]}>
                     <Icon name="tabler:check" class="h-3.5 w-3.5" />
                   </span>
                   <span>{f}</span>
@@ -109,11 +146,11 @@ const cart = [
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={p.primary.href}
-                target="_blank"
-                rel="noopener"
+                target={external(p.primary.href) ? '_blank' : undefined}
+                rel={external(p.primary.href) ? 'noopener' : undefined}
                 class:list={[
                   'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl',
-                  p === market ? 'from-violet-500 to-indigo-500' : 'from-cyan-400 to-blue-500',
+                  accent(p).button,
                 ]}
               >
                 {p.primary.text}
@@ -128,7 +165,7 @@ const cart = [
 
           <!-- Visual -->
           <div class:list={['fondo-oscuro relative lg:col-span-7', i % 2 === 1 && 'lg:order-1']}>
-            <div class:list={['pointer-events-none absolute -inset-6 rounded-[2.5rem] blur-3xl opacity-60', p === market ? 'bg-gradient-to-br from-violet-600/40 to-indigo-600/10' : 'bg-gradient-to-br from-cyan-500/35 to-blue-600/10']} aria-hidden="true"></div>
+            <div class:list={['pointer-events-none absolute -inset-6 rounded-[2.5rem] blur-3xl opacity-60', accent(p).glow]} aria-hidden="true"></div>
 
             <!-- Ventana tipo navegador -->
             <div class="lux-window relative">
@@ -137,7 +174,7 @@ const cart = [
                 <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
                 <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
                 <span class="ml-3 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center text-[0.7rem] text-slate-400">
-                  {p === market ? 'tunegocio.neighbour.cl/caja' : 'sofia.neighbour.cl/app'}
+                  {p === market ? 'tunegocio.neighbour.cl/caja' : p === sofia ? 'sofia.neighbour.cl/app' : 'FENIX · Contact Center Suite'}
                 </span>
               </div>
 
@@ -173,6 +210,8 @@ const cart = [
                     </span>
                   </div>
                 </div>
+              ) : p === fenix ? (
+                <Image src={fenixDashboard} alt="Dashboard de FENIX: asignación, avance de gestión, contactabilidad e intensidad de las campañas" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 720px, 100vw" class="block w-full h-auto" loading="lazy" />
               ) : (
                 <Image src={sofiaPanel} alt="Panel de Sofía: detalle de una conversación con resumen, datos capturados y transcripción" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 720px, 100vw" class="block w-full h-auto" loading="lazy" />
               )}
@@ -188,6 +227,17 @@ const cart = [
                 <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 right-4 md:-right-4">
                   <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-400/20 text-violet-300"><Icon name="tabler:packages" class="h-4 w-4" /></span>
                   <span><span class="block text-xs font-medium text-white">Stock actualizado</span><span class="block text-[0.65rem] text-slate-400">Kardex al día</span></span>
+                </div>
+              </>
+            ) : p === fenix ? (
+              <>
+                <div class="lux-chip lux-float absolute left-2 -top-5 md:-left-6">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sky-400/20 text-sky-300"><Icon name="tabler:headset" class="h-4 w-4" /></span>
+                  <span><span class="block text-xs font-medium text-white">Llamada VoIP en curso</span><span class="lux-wave mt-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+                </div>
+                <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 right-4 md:-right-4">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300"><Icon name="tabler:chart-bar" class="h-4 w-4" /></span>
+                  <span><span class="block text-xs font-medium text-white">Contactabilidad 66,7%</span><span class="block text-[0.65rem] text-slate-400">Medida en tiempo real</span></span>
                 </div>
               </>
             ) : (
