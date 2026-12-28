@@ -15,7 +15,7 @@ export const headerData = {
       links: [
         {
           text: 'Landing Page',
-          href: '/services/Landing-Page',
+          href: '/services/landing-page',
         },
         {
           text: 'Smart360',
@@ -23,7 +23,7 @@ export const headerData = {
         },
         {
           text: 'Soluciones Digitales',
-          href: '/services/Soluciones-Digitales',
+          href: '/services/soluciones-digitales',
         },
         {
           text: 'Otras Especialidades',
@@ -31,11 +31,11 @@ export const headerData = {
         },
         {
           text: 'Mantencion y Soporte Técnico',
-          href: '/services/Mantencion-y-Soporte-Tecnico',
+          href: '/services/mantencion-y-soporte-tecnico',
         },
         {
           text: 'Hosting y Datacenter',
-          href: '/services/Hosting-y-Datacenter',
+          href: '/services/hosting-y-datacenter',
         }        
       ]
     },
@@ -70,7 +70,7 @@ export const footerData = {
       links: [
         {
           text: 'Landing Page',
-          href: '/services/Landing-Page',
+          href: '/services/landing-page',
         },
         {
           text: ' Agencia de Marketing',
@@ -78,7 +78,7 @@ export const footerData = {
         },
         {
           text: 'Soluciones Digitales',
-          href: '/services/Soluciones-Digitales',
+          href: '/services/soluciones-digitales',
         },
         {
           text: 'Vicidial',
@@ -86,11 +86,11 @@ export const footerData = {
         },
         {
           text: 'Mantencion y Soporte Técnico',
-          href: '/services/Mantencion-y-Soporte-Tecnico',
+          href: '/services/mantencion-y-soporte-tecnico',
         },
         {
           text: 'Hosting y Datacenter',
-          href: '/services/Hosting-y-Datacenter',
+          href: '/services/hosting-y-datacenter',
         }
       ]
     },

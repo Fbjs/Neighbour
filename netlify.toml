@@ -9,9 +9,29 @@
     Cache-Control = "public, max-age=31536000, immutable"
 [[redirects]]
   from = "/services/hosting"
-  to = "/services/Hosting-y-Datacenter"
+  to = "/services/hosting-y-datacenter"
   status = 301
 [[redirects]]
   from = "/services/datacenter"
-  to = "/services/Hosting-y-Datacenter"
+  to = "/services/hosting-y-datacenter"
+  status = 301
+[[redirects]]
+  from = "/SmartMarketing"
+  to = "/smartmarketing"
+  status = 301
+[[redirects]]
+  from = "/services/Landing-Page"
+  to = "/services/landing-page"
+  status = 301
+[[redirects]]
+  from = "/services/Soluciones-Digitales"
+  to = "/services/soluciones-digitales"
+  status = 301
+[[redirects]]
+  from = "/services/Mantencion-y-Soporte-Tecnico"
+  to = "/services/mantencion-y-soporte-tecnico"
+  status = 301
+[[redirects]]
+  from = "/services/Hosting-y-Datacenter"
+  to = "/services/hosting-y-datacenter"
   status = 301

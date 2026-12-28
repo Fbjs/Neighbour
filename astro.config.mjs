@@ -28,8 +28,8 @@ export default defineConfig({
   output: 'static',
 
   redirects: {
-    '/services/hosting': '/services/Hosting-y-Datacenter',
-    '/services/datacenter': '/services/Hosting-y-Datacenter',
+    '/services/hosting': '/services/hosting-y-datacenter',
+    '/services/datacenter': '/services/hosting-y-datacenter',
   },
 
   integrations: [

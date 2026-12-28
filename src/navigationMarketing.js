@@ -4,7 +4,7 @@ export const headerData = {
   links:[
     {
       text: 'Inicio',
-      href: '/SmartMarketing',
+      href: '/smartmarketing',
     },
     {
       text: 'Nosotros',

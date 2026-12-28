@@ -15,12 +15,37 @@
   "redirects": [
     {
       "source": "/services/hosting",
-      "destination": "/services/Hosting-y-Datacenter",
+      "destination": "/services/hosting-y-datacenter",
       "permanent": true
     },
     {
       "source": "/services/datacenter",
-      "destination": "/services/Hosting-y-Datacenter",
+      "destination": "/services/hosting-y-datacenter",
+      "permanent": true
+    },
+    {
+      "source": "/SmartMarketing",
+      "destination": "/smartmarketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/Landing-Page",
+      "destination": "/services/landing-page",
+      "permanent": true
+    },
+    {
+      "source": "/services/Soluciones-Digitales",
+      "destination": "/services/soluciones-digitales",
+      "permanent": true
+    },
+    {
+      "source": "/services/Mantencion-y-Soporte-Tecnico",
+      "destination": "/services/mantencion-y-soporte-tecnico",
+      "permanent": true
+    },
+    {
+      "source": "/services/Hosting-y-Datacenter",
+      "destination": "/services/hosting-y-datacenter",
       "permanent": true
     }
   ]
