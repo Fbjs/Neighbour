@@ -1,0 +1,61 @@
+---
+// Reemplazo propio de @astrolib/seo (sin mantenimiento). Genera las mismas
+// etiquetas de título, descripción, robots, canonical, Open Graph y Twitter.
+import type { OpenGraph } from '~/utils/images';
+
+export interface Props {
+  title?: string;
+  titleTemplate?: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  openGraph?: OpenGraph;
+  twitter?: { handle?: string; site?: string; cardType?: string };
+}
+
+const { title, titleTemplate, description, canonical, noindex, nofollow, openGraph, twitter } = Astro.props;
+
+const fullTitle = title ? (titleTemplate ? titleTemplate.replace('%s', title) : title) : undefined;
+
+const robots = [
+  typeof noindex !== 'undefined' ? (noindex ? 'noindex' : 'index') : undefined,
+  typeof nofollow !== 'undefined' ? (nofollow ? 'nofollow' : 'follow') : undefined,
+]
+  .filter(Boolean)
+  .join(',');
+
+const og = openGraph
+  ? {
+      title: openGraph.title || title,
+      description: openGraph.description || description,
+      images: (openGraph.images || []).filter((image) => image?.url),
+    }
+  : undefined;
+---
+
+{fullTitle && <title>{fullTitle}</title>}
+{description && <meta name="description" content={description} />}
+{robots && <meta name="robots" content={robots} />}
+{canonical && <link rel="canonical" href={canonical} />}
+
+{og?.title && <meta property="og:title" content={og.title} />}
+{og?.description && <meta property="og:description" content={og.description} />}
+{openGraph?.url && <meta property="og:url" content={openGraph.url} />}
+{openGraph?.type && <meta property="og:type" content={openGraph.type} />}
+{
+  og?.images.map((image) => (
+    <>
+      <meta property="og:image" content={image.url} />
+      {image.alt && <meta property="og:image:alt" content={image.alt} />}
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+    </>
+  ))
+}
+{openGraph?.locale && <meta property="og:locale" content={openGraph.locale} />}
+{openGraph?.site_name && <meta property="og:site_name" content={openGraph.site_name} />}
+
+{twitter?.cardType && <meta name="twitter:card" content={twitter.cardType} />}
+{twitter?.site && <meta name="twitter:site" content={twitter.site} />}
+{twitter?.handle && <meta name="twitter:creator" content={twitter.handle} />}
