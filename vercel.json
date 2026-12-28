@@ -11,5 +11,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/services/hosting",
+      "destination": "/services/Hosting-y-Datacenter",
+      "permanent": true
+    },
+    {
+      "source": "/services/datacenter",
+      "destination": "/services/Hosting-y-Datacenter",
+      "permanent": true
+    }
   ]
 }

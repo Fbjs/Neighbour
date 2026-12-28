@@ -27,6 +27,11 @@ const whenExternalScripts = (items = []) =>
 export default defineConfig({
   output: 'static',
 
+  redirects: {
+    '/services/hosting': '/services/Hosting-y-Datacenter',
+    '/services/datacenter': '/services/Hosting-y-Datacenter',
+  },
+
   integrations: [
     tailwind({
       applyBaseStyles: false,
