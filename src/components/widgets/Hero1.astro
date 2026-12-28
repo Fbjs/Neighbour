@@ -32,12 +32,12 @@ const {
         {
           title && (
             <h1
-              class="font-lastica bold  text-4xl md:text-5xl md:text-6xl font-black tracking-widest mb-4 font-heading dark:text-blue-900"
+              class="font-lastica bold  text-4xl md:text-5xl md:text-6xl font-black tracking-widest mb-4 font-heading lux-heading drop-shadow-[0_2px_24px_rgba(59,130,246,0.35)]"
               set:html={title}
             />
           )
         }
-         {subtitle && <p class="text-3xl text-muted  mb-6 dark:text-black font-semibold " set:html={subtitle} />}
+         {subtitle && <p class="text-3xl mb-6 text-white font-semibold " set:html={subtitle} />}
         
         {
           image && (
@@ -57,7 +57,7 @@ const {
             </div>
           )
         }
-         {subsubtitle && <p class="text-2xl text-center mb-6 dark:text-blue-900 mt-10" set:html={subsubtitle} />}
+         {subsubtitle && <p class="text-2xl text-center mb-6 text-blue-200 mt-10" set:html={subsubtitle} />}
       </div>
       <div class="basis-full">
         {
@@ -82,7 +82,7 @@ const {
         }
       </div>
       <div class="basis-2/3 mx-10">
-        {subsubtitle2 && <p class="text-2xl text-muted mb-32 dark:text-blue-900 font-black leading-relaxed" set:html={subsubtitle2} />}
+        {subsubtitle2 && <p class="text-2xl mb-32 text-blue-200 font-black leading-relaxed" set:html={subsubtitle2} />}
         {
           image2 && (
             <div class="relative m-auto ">
