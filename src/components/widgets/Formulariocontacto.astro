@@ -1,55 +1,49 @@
 ---
+// Formulario de contacto de la página de FENIX.
+// Envía por Web3Forms, igual que los demás formularios del sitio.
+const inputClass =
+  'mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500';
 ---
 <form
-  action="#"
+  action="https://api.web3forms.com/submit"
   method="POST"
   class="max-w-md mx-auto bg-gray-900/90 p-6 rounded-lg shadow-lg space-y-4"
 >
+  <input type="hidden" name="access_key" value="be189844-e76c-45c7-b324-032897ee8890" />
+  <input type="hidden" name="subject" value="Nuevo contacto desde la página de FENIX" />
+  <input type="hidden" name="from_name" value="neighbour.cl · FENIX" />
+  <!-- Campo trampa para bots: debe quedar vacío -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
   <h2 class="text-center text-xl font-bold text-white">
     Quiero asesoría de un especialista
   </h2>
 
-  <!-- Nombre -->
-  Nombre y Apellido
-  <input
-    type="text"
-    name="name"
-    placeholder="Ej: Juan Pérez"
-    required
-    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
-  />
+  <label class="block text-sm text-gray-200">
+    Nombre y Apellido
+    <input type="text" name="name" placeholder="Ej: Juan Pérez" autocomplete="name" required class={inputClass} />
+  </label>
 
-  <!-- Email -->
-   E-mail Corporativo
-  <input
-    type="email"
-    name="email"
-    placeholder="empresa@mail.com"
-    required
-    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
-  />
+  <label class="block text-sm text-gray-200">
+    E-mail Corporativo
+    <input type="email" name="email" placeholder="empresa@mail.com" autocomplete="email" required class={inputClass} />
+  </label>
 
-  <!-- Teléfono -->
-   Número de Teléfono
-  <input
-    type="tel"
-    name="phone"
-    placeholder="+569 87654321"
-    required
-    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
-  />
+  <label class="block text-sm text-gray-200">
+    Número de Teléfono
+    <input type="tel" name="phone" placeholder="+569 87654321" autocomplete="tel" required class={inputClass} />
+  </label>
 
-  <!-- Empresa -->
-   Nombre de la Empresa
-  <input
-    type="text"
-    name="company"
-    placeholder="Ej: Empresa Asociados SPA"
-    required
-    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
-  />
+  <label class="block text-sm text-gray-200">
+    Nombre de la Empresa
+    <input type="text" name="company" placeholder="Ej: Empresa Asociados SPA" autocomplete="organization" required class={inputClass} />
+  </label>
 
-  <!-- Botón -->
+  <p class="text-xs text-slate-400">
+    Al enviar este formulario aceptas que usemos tus datos para responder a tu consulta, según nuestra
+    <a href="/privacidad" target="_blank" class="underline hover:text-white">Política de Privacidad</a>.
+  </p>
+
   <button
     type="submit"
     class="w-full rounded-md bg-gradient-to-r from-cyan-400 to-blue-600 py-2 text-white font-semibold shadow hover:opacity-90 transition"
