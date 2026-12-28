@@ -33,8 +33,8 @@ export const footerData = {
     
   ],
   secondaryLinks: [
-    //{text: 'Terms', href: getPermalink('/terms') },
-    //{ text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Términos y Condiciones', href: getPermalink('/terminos') },
+    { text: 'Política de Privacidad', href: getPermalink('/privacidad') },
   ],
   socialLinks: [
     { ariaLabel: 'Linkedin', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/company/neighbour-spa/' },

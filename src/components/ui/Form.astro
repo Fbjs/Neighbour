@@ -63,9 +63,7 @@ const { inputs, textarea, disclaimer, button = 'Enviar', description = '' } = As
           />
         </div>
         <div class="ml-3">
-          <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
-            {disclaimer.label}
-          </label>
+          <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400" set:html={disclaimer.label} />
         </div>
       </div>
     )
