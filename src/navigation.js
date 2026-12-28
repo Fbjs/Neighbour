@@ -81,10 +81,6 @@ export const footerData = {
           href: '/services/soluciones-digitales',
         },
         {
-          text: 'Vicidial',
-          href: '/services/Vicidial',
-        },
-        {
           text: 'Mantencion y Soporte Técnico',
           href: '/services/mantencion-y-soporte-tecnico',
         },
