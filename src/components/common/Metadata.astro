@@ -35,7 +35,7 @@ const seoProps: SeoProps = merge(
       url: canonical,
       site_name: SITE?.name,
       images: [],
-      locale: I18N?.language || 'en',
+      locale: (I18N?.language || 'es').replace('-', '_'),
       type: 'website',
     },
     twitter: {

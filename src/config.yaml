@@ -9,24 +9,25 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: Neighbour
-    template: '%s — Technology'
-  description: "Innovación y soluciones tecnológicas avanzadas para transformar y optimizar tu negocio. Ofrecemos servicios personalizados en desarrollo web, software y tecnología para llevar tu empresa al siguiente nivel. Descubre cómo nuestras herramientas pueden marcar la diferencia en tu crecimiento empresarial. Contáctanos ahora y da el siguiente paso hacia la digitalización."
+    default: Neighbour Technology
+    template: '%s | Neighbour Technology'
+  description: 'Desarrollo de software a medida, contact center, ERP, hosting y marketing digital para empresas en Chile. Neighbour Technology, Las Condes.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: Neighbour
+    site_name: Neighbour Technology
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/og/og-home.jpg'
         width: 1200
-        height: 628
+        height: 630
+        alt: 'Neighbour Technology: desarrollo de software y soluciones tecnológicas'
     type: website
   twitter:
     cardType: summary_large_image
 
 i18n:
-  language: es
+  language: es-CL
   textDirection: ltr
 
 analytics:

@@ -87,16 +87,20 @@ export const adaptOpenGraphImages = async (
 
         const _image = await getImage({
           src: resolvedImage,
-          alt: 'Placeholder alt',
+          alt: image?.alt || '',
           width: image?.width || defaultWidth,
           height: image?.height || defaultHeight,
+          // JPG: LinkedIn y otras redes no siempre muestran WebP en la vista previa
+          format: 'jpg',
+          quality: 85,
         });
 
         if (typeof _image === 'object') {
           return {
-            url: 'src' in _image && typeof _image.src === 'string' ? String(new URL(_image.src, astroSite)) : 'pepe',
-            width: 'width' in _image && typeof _image.width === 'number' ? _image.width : undefined,
-            height: 'height' in _image && typeof _image.height === 'number' ? _image.height : undefined,
+            url: 'src' in _image && typeof _image.src === 'string' ? String(new URL(_image.src, astroSite)) : '',
+            width: Number(_image.attributes?.width) || image?.width || defaultWidth,
+            height: Number(_image.attributes?.height) || image?.height || defaultHeight,
+            alt: image?.alt,
           };
         }
         return {

@@ -50,13 +50,37 @@ import Equifax from '~/assets/images/Equifax.png';
 import Aiep from '~/assets/images/Aiep.png';
 
 const metadata = {
-  title: 'FENIX Contact Center Suite - Neighbour Technology',
+  title: 'FENIX: Software de Contact Center',
   description:
-    'Maximiza la gestión de tus contactos con nuestro software todo en uno: realiza llamadas VoIP, envía SMS, correos electrónicos y mensajes de WhatsApp, mantén un historial organizado y automatiza tareas con bots de IA personalizados. Simplifica tu comunicación y aumenta tu productividad',
-  ignoreTitleTemplate: true,
+    'Software de contact center omnicanal: llamadas VoIP, SMS, correo y WhatsApp, historial 360° del cliente y dashboard en tiempo real. Pide tu demo.',
+  openGraph: {
+    images: [{ url: '~/assets/images/og/og-fenix.jpg', width: 1200, height: 630, alt: 'FENIX Contact Center Suite' }],
+  },
 };
 
 const registerURL = 'https://app.neighbour.cl/register?app=crm';
+
+// Datos estructurados del producto
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'FENIX Contact Center Suite',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Contact center / CRM',
+  operatingSystem: 'Web',
+  url: 'https://neighbour.cl/product/fenix',
+  description: metadata.description,
+  featureList: [
+    'Omnicanal: llamadas VoIP, SMS, correo y WhatsApp',
+    'Histórico 360° del cliente',
+    'Dashboard en tiempo real',
+    'Asignaciones y listas de recorrido',
+    'Bots de IA personalizados',
+    'Integraciones y API',
+    'Formularios web de Meta',
+  ],
+  provider: { '@id': 'https://neighbour.cl/#organization' },
+};
 const demoURL = `https://wa.me/56963238857?text=${encodeURIComponent('Hola, quiero una demo de FENIX Contact Center Suite')}`;
 
 const channels = [
@@ -175,6 +199,7 @@ const clients = [
 <FondoVideo src="/videos/space.mp4" />
 
 <Layout metadata={metadata}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(softwareSchema)} />
   <!-- Hero ****************************************************** -->
   <section class="relative overflow-hidden">
     <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">

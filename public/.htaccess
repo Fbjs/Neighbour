@@ -29,6 +29,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^services/Mantencion-y-Soporte-Tecnico/?$ /services/mantencion-y-soporte-tecnico [R=301,L]
   RewriteRule ^services/Hosting-y-Datacenter/?$ /services/hosting-y-datacenter [R=301,L]
 
+  # Enlaces antiguos de la barra de avisos
+  RewriteRule ^services/web-page/?$ /services/landing-page [R=301,L]
+  RewriteRule ^services/optimizacion-procesos/?$ /services/soluciones-digitales [R=301,L]
+
   # Páginas de demostración de la plantilla que ya no existen
   RewriteRule ^privacy/?$ /privacidad [R=301,L]
   RewriteRule ^terms/?$ /terminos [R=301,L]

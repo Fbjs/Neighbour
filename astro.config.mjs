@@ -34,7 +34,9 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) => !/\/(mail|decapcms|404|smartmarketing)(\/|$)/.test(new URL(page).pathname),
+    }),
     mdx(),
     icon({
       include: {

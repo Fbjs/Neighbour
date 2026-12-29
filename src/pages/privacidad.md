@@ -1,5 +1,6 @@
 ---
 title: 'Política de Privacidad'
+description: 'Cómo Neighbour Technology SpA recopila, usa y protege tus datos personales, y cómo puedes ejercer tus derechos según la ley chilena.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

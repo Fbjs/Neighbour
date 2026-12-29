@@ -30,7 +30,7 @@ export const headerData = {
           href: '/#Features2',
         },
         {
-          text: 'Mantencion y Soporte Técnico',
+          text: 'Mantención y Soporte Técnico',
           href: '/services/mantencion-y-soporte-tecnico',
         },
         {
@@ -89,13 +89,21 @@ export const footerData = {
           href: '/services/soluciones-digitales',
         },
         {
-          text: 'Mantencion y Soporte Técnico',
+          text: 'Mantención y Soporte Técnico',
           href: '/services/mantencion-y-soporte-tecnico',
         },
         {
           text: 'Hosting y Datacenter',
           href: '/services/hosting-y-datacenter',
-        }
+        },
+        {
+          text: 'Marketing Digital',
+          href: '/services/marketing-digital',
+        },
+        {
+          text: 'Telemarketing y Cobranzas',
+          href: '/services/telemarketing-cobranzas',
+        },
       ]
     },
     {
@@ -121,7 +129,18 @@ export const footerData = {
           text: 'ERP Hydra',
           href: '/product/erp',
         },
-        
+        {
+          text: 'Campañas de Mailing',
+          href: '/product/mailing',
+        },
+        {
+          text: 'Campañas de SMS',
+          href: '/product/sms-marketing',
+        },
+        {
+          text: 'Telefonía IP',
+          href: '/product/voip',
+        },
       ]
     },
     
@@ -137,6 +156,6 @@ export const footerData = {
     //{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
   ],
   footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://neighbour.cl/"> Neighbour</a> · All rights reserved.
+    © ${new Date().getFullYear()} <a class="underline" href="https://neighbour.cl/">Neighbour Technology SpA</a> · Todos los derechos reservados.
   `,
 };

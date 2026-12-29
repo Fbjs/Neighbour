@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /decapcms
+Disallow: /mail/
+
+Sitemap: https://neighbour.cl/sitemap-index.xml

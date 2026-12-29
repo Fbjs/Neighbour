@@ -1,4 +1,4 @@
-import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+import { getPermalink } from './utils/permalinks';
 
 export const headerData = {
   links:[
@@ -44,6 +44,6 @@ export const footerData = {
     //{ ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/onwidget/astrowind' },
   ],
   footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://neighbour.cl/"> Neighbour</a> · All rights reserved.
+    © ${new Date().getFullYear()} <a class="underline" href="https://neighbour.cl/">Neighbour Technology SpA</a> · Todos los derechos reservados.
   `,
 };

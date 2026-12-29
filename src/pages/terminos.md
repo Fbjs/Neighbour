@@ -1,5 +1,6 @@
 ---
 title: 'Términos y Condiciones de Uso'
+description: 'Condiciones de uso del sitio neighbour.cl y de la información sobre los servicios y productos de Neighbour Technology SpA.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
