@@ -44,11 +44,11 @@ export const headerData = {
       links: [
         {
           text: 'Neighbour Market',
-          href: 'https://market.neighbour.cl/',
+          href: '/product/neighbour-market',
         },
         {
           text: 'Sofía · Asistente IA',
-          href: 'https://sofia.neighbour.cl/',
+          href: '/product/sofia',
         },
         {
           text: 'Canales Digitales',
@@ -111,11 +111,11 @@ export const footerData = {
       links: [
         {
           text: 'Neighbour Market',
-          href: 'https://market.neighbour.cl/',
+          href: '/product/neighbour-market',
         },
         {
-          text: 'Sofía',
-          href: 'https://sofia.neighbour.cl/',
+          text: 'Sofía · Asistente IA',
+          href: '/product/sofia',
         },
         {
           text: 'Canales Digitales',

@@ -1,0 +1,440 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import FondoVideo from '~/layouts/FondoVideo.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import IntegracionMarketSofia from '~/components/widgets/IntegracionMarketSofia.astro';
+
+import marketLogo from '~/assets/images/products/neighbour-market-logo.png';
+
+const metadata = {
+  title: 'Neighbour Market: Punto de Venta',
+  description:
+    'Punto de venta en la nube para pymes en Chile: caja, inventario con kardex, cotizaciones y boletas y facturas electrónicas del SII. 15 días gratis.',
+  openGraph: {
+    images: [{ url: '~/assets/images/og/og-market.jpg', width: 1200, height: 630, alt: 'Neighbour Market, punto de venta e inventario para pymes' }],
+  },
+};
+
+const M = 'https://market.neighbour.cl';
+const signupURL = `${M}/registro`;
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://neighbour.cl/product/neighbour-market#software',
+  name: 'Neighbour Market',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Punto de venta, inventario y facturación electrónica',
+  operatingSystem: 'Web',
+  url: 'https://neighbour.cl/product/neighbour-market',
+  sameAs: [`${M}/`],
+  description: metadata.description,
+  featureList: [
+    'Caja y punto de venta con lector de código de barras',
+    'Boletas, facturas y notas de crédito electrónicas (SII)',
+    'Cotizaciones y órdenes de venta',
+    'Ingreso de mercadería con pistola o PDA',
+    'Inventario con kardex y stock valorizado',
+    'Varios usuarios con permisos',
+    'Integración con Sofía, asistente virtual con IA',
+  ],
+  offers: [
+    { name: 'Pyme', price: 34990 },
+    { name: 'Full', price: 54990 },
+  ].map((o) => ({
+    '@type': 'Offer',
+    name: `Plan ${o.name}`,
+    url: `${M}/planes`,
+    priceCurrency: 'CLP',
+    price: o.price,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: o.price,
+      priceCurrency: 'CLP',
+      unitCode: 'MON',
+      valueAddedTaxIncluded: false,
+    },
+  })),
+  inLanguage: 'es-CL',
+  provider: { '@id': 'https://neighbour.cl/#organization' },
+};
+
+const values = [
+  { icon: 'tabler:world', title: 'Sin instalar nada', text: 'Entras desde el navegador del computador, notebook o tablet.' },
+  { icon: 'tabler:receipt', title: 'Facturación SII incluida', text: 'Boletas, facturas y notas de crédito electrónicas.' },
+  { icon: 'tabler:gift', title: '15 días gratis', text: 'Pruébalo con tu negocio, sin ingresar tarjeta.' },
+];
+
+const modules = [
+  {
+    icon: 'tabler:cash-register',
+    title: 'Caja y punto de venta',
+    text: 'Vende rápido con la pistola o buscando por nombre. Efectivo, débito, crédito o transferencia, con el vuelto calculado y la boleta lista.',
+    href: `${M}/sistema-punto-de-venta`,
+  },
+  {
+    icon: 'tabler:file-invoice',
+    title: 'Cotizaciones',
+    text: 'Arma cotizaciones con tus productos y precios al día, descárgalas en PDF con tu logo y pásalas a orden de venta con un clic.',
+    href: `${M}/sistema-de-cotizaciones`,
+  },
+  {
+    icon: 'tabler:truck-delivery',
+    title: 'Órdenes de venta',
+    text: 'Sigue cada pedido desde que se acepta hasta que se entrega, con abonos y pagos parciales registrados.',
+    href: `${M}/`,
+  },
+  {
+    icon: 'tabler:barcode',
+    title: 'Ingreso de mercadería',
+    text: 'Recibe productos leyendo los códigos en el computador o en un PDA, o cárgalos desde el Excel o la factura del proveedor.',
+    href: `${M}/control-de-inventario`,
+  },
+  {
+    icon: 'tabler:packages',
+    title: 'Inventario',
+    text: 'Stock y valorización al costo promedio, kardex por producto y etiquetas con código de barras para imprimir.',
+    href: `${M}/control-de-inventario`,
+  },
+  {
+    icon: 'tabler:file-certificate',
+    title: 'Boleta y factura electrónica',
+    text: 'Emite boletas, facturas y notas de crédito del SII con el certificado digital de tu empresa. Incluido en el plan.',
+    href: `${M}/boleta-y-factura-electronica`,
+  },
+];
+
+const extras = ['Notas de crédito y devoluciones', 'Mermas', 'Clientes y proveedores', 'Informe de ventas', 'Varios usuarios con permisos', 'Respaldo diario'];
+
+const rubros = [
+  { icon: 'tabler:shopping-cart', text: 'Almacenes y minimarkets', href: `${M}/sistema-para-minimarkets` },
+  { icon: 'tabler:tool', text: 'Ferreterías y materiales', href: `${M}/sistema-para-ferreterias` },
+  { icon: 'tabler:glass-full', text: 'Botillerías', href: `${M}/sistema-para-botillerias` },
+  { icon: 'tabler:books', text: 'Librerías y bazares', href: `${M}/sistema-para-librerias` },
+  { icon: 'tabler:building-warehouse', text: 'Distribuidoras y mayoristas', href: `${M}/sistema-para-distribuidoras` },
+  { icon: 'tabler:shirt', text: 'Tiendas de ropa y calzado', href: `${M}/sistema-para-tiendas-de-ropa` },
+  { icon: 'tabler:paw', text: 'Pet shops', href: `${M}/sistema-para-pet-shops` },
+  { icon: 'tabler:car', text: 'Repuestos y accesorios', href: `${M}/sistema-para-repuestos` },
+];
+
+const plans = [
+  {
+    name: 'Pyme',
+    price: '$34.990',
+    note: '+ IVA al mes',
+    text: 'Todo el comercio de tu negocio.',
+    items: ['Caja y punto de venta', 'Cotizaciones y órdenes de venta', 'Inventario con kardex y códigos de barra', 'Compras y recepción con pistola', 'Boletas, facturas y notas de crédito (SII)'],
+    cta: { text: 'Probar 15 días gratis', href: signupURL },
+  },
+  {
+    name: 'Full',
+    price: '$54.990',
+    note: '+ IVA al mes',
+    text: 'Todo el comercio, más tu página web.',
+    items: ['Todo lo del plan Pyme', 'Página web con catálogo', 'Cotización en línea'],
+    cta: { text: 'Probar 15 días gratis', href: signupURL },
+    featured: true,
+  },
+  {
+    name: 'Corporativo',
+    price: 'A cotizar',
+    note: 'Precio por volumen',
+    text: 'Para varios locales o mucho volumen.',
+    items: ['Todo lo del plan Full', 'Varios locales o razones sociales', 'Puesta en marcha y capacitación', 'Soporte prioritario'],
+    cta: { text: 'Cotizar', href: `${M}/corporativo` },
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Tengo que instalar algo?',
+    a: 'No. Neighbour Market funciona en el navegador: entras a tunegocio.neighbour.cl desde el computador, notebook o tablet de tu negocio.',
+  },
+  {
+    q: '¿Emite boletas y facturas electrónicas del SII?',
+    a: 'Sí: boletas, facturas y notas de crédito. Necesitas el certificado digital del representante legal, que se compra aparte; la facturación está incluida en el plan y te ayudamos a dejarla conectada.',
+  },
+  {
+    q: '¿Funciona con mi lector de código de barras?',
+    a: 'Sí. Cualquier lector USB o inalámbrico que escriba el código como un teclado sirve. Para recibir mercadería también puedes usar un PDA.',
+  },
+  {
+    q: '¿Pueden usarlo varias personas?',
+    a: 'Sí. Crea un usuario para cada persona de tu equipo con su rol: vendedor, preventa, bodega o contabilidad.',
+  },
+  {
+    q: '¿Se puede conectar con WhatsApp?',
+    a: 'Sí, con Sofía, nuestra asistente virtual con IA: responde consultas de stock y precios, toma pedidos y avisa pagos pendientes con la información de Neighbour Market.',
+  },
+];
+
+// Ilustración de la caja (no es una captura real)
+const cart = [
+  { name: 'Cemento 25 kg', qty: 4, price: '$23.960' },
+  { name: 'Fierro 8 mm', qty: 6, price: '$26.940' },
+  { name: 'Clavos 3" (kg)', qty: 2, price: '$4.980' },
+  { name: 'Pilas AA x4', qty: 1, price: '$2.990' },
+];
+---
+
+<FondoVideo src="/videos/space.mp4" />
+
+<Layout metadata={metadata}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(softwareSchema)} />
+
+  <!-- Hero ****************************************************** -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="lux-orb left-[-12%] top-[10%] h-[30rem] w-[30rem] bg-violet-600/30"></div>
+      <div class="lux-orb lux-orb-slow right-[-10%] top-[40%] h-[28rem] w-[28rem] bg-indigo-500/20"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-20 lg:grid-cols-12">
+      <div class="fondo-oscuro lg:col-span-5">
+        <img src={marketLogo.src} alt="Neighbour Market" width={marketLogo.width} height={marketLogo.height} class="h-12 w-auto object-contain md:h-14" decoding="async" />
+
+        <h1 class="lux-heading mt-10 text-4xl font-semibold leading-[1.08] tracking-tight md:text-[3.2rem] font-heading">
+          Punto de venta, inventario y facturación electrónica para pymes
+        </h1>
+        <p class="mt-6 text-lg font-light leading-relaxed text-slate-300">
+          Caja, cotizaciones, órdenes de venta, ingreso de mercadería e inventario en un solo sistema en la nube, para el
+          comercio de barrio y la pyme en Chile.
+          <strong class="font-medium text-white">Lo que vendes, cotizas y recibes mueve el mismo inventario.</strong>
+        </p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={signupURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+            Crear mi tienda
+            <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+          </a>
+          <a href="#planes" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+            Ver planes y precios
+            <Icon name="tabler:chevron-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="fondo-oscuro relative lg:col-span-7">
+        <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet-600/40 to-indigo-600/10 opacity-60 blur-3xl" aria-hidden="true"></div>
+        <div class="lux-window relative">
+          <div class="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="ml-3 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center text-[0.7rem] text-slate-400">tunegocio.neighbour.cl/caja</span>
+          </div>
+          <div class="grid gap-4 p-4 md:grid-cols-5 md:p-5" role="img" aria-label="Ilustración de la caja de Neighbour Market">
+            <div class="md:col-span-3">
+              <div class="flex items-center gap-2 rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-slate-400 ring-1 ring-inset ring-white/5">
+                <Icon name="tabler:barcode" class="h-4 w-4 text-violet-300" />
+                Escanea o busca un producto…
+              </div>
+              <ul class="mt-3 divide-y divide-white/5">
+                {
+                  cart.map((it) => (
+                    <li class="flex items-center justify-between gap-3 py-2.5 text-sm">
+                      <span class="truncate text-slate-200">{it.name}</span>
+                      <span class="flex shrink-0 items-center gap-4">
+                        <span class="rounded bg-white/[0.06] px-1.5 text-xs text-slate-400">×{it.qty}</span>
+                        <span class="w-16 text-right tabular-nums text-slate-100">{it.price}</span>
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class="flex flex-col rounded-xl bg-gradient-to-b from-violet-500/15 to-indigo-500/5 p-4 ring-1 ring-inset ring-violet-300/15 md:col-span-2">
+              <span class="text-[0.65rem] uppercase tracking-[0.2em] text-violet-200/80">Total</span>
+              <span class="mt-1 text-3xl font-semibold tabular-nums text-white">$58.870</span>
+              <div class="mt-4 grid grid-cols-2 gap-2 text-[0.7rem] text-slate-300">
+                {
+                  ['Efectivo', 'Débito', 'Crédito', 'Transferencia'].map((m, k) => (
+                    <span class:list={['rounded-md px-2 py-1.5 text-center ring-1 ring-inset', k === 1 ? 'bg-violet-500/25 text-white ring-violet-300/40' : 'bg-white/[0.04] ring-white/10']}>{m}</span>
+                  ))
+                }
+              </div>
+              <span class="mt-auto pt-4">
+                <span class="block rounded-lg bg-gradient-to-r from-violet-500 to-indigo-500 py-2 text-center text-sm font-medium text-white">Emitir boleta</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="lux-chip lux-float absolute -top-5 left-2 md:-left-6">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300"><Icon name="tabler:receipt" class="h-4 w-4" /></span>
+          <span><span class="block text-xs font-medium text-white">Boleta electrónica emitida</span><span class="block text-[0.65rem] text-slate-400">Enviada al SII</span></span>
+        </div>
+        <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 right-4 md:-right-4">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-400/20 text-violet-300"><Icon name="tabler:packages" class="h-4 w-4" /></span>
+          <span><span class="block text-xs font-medium text-white">Stock actualizado</span><span class="block text-[0.65rem] text-slate-400">Kardex al día</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Propuesta de valor -->
+    <div class="relative z-10 mx-auto max-w-7xl px-4 pb-6 md:px-6">
+      <div class="lux-glass grid gap-px overflow-hidden md:grid-cols-3">
+        {
+          values.map((v) => (
+            <div class="flex items-start gap-4 p-6 md:p-7">
+              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/25 to-indigo-500/20 text-violet-200 ring-1 ring-inset ring-violet-300/20">
+                <Icon name={v.icon} class="h-5 w-5" />
+              </span>
+              <span>
+                <span class="block text-lg font-semibold text-white">{v.title}</span>
+                <span class="mt-1 block font-light text-slate-300">{v.text}</span>
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulos *************************************************** -->
+  <WidgetWrapper id="modulos" containerClass="max-w-7xl">
+    <Headline
+      tagline="Módulos"
+      title="Todo lo del día a día, conectado"
+      subtitle="Tú decides qué módulos usar. Lo que vendes en caja, lo que cotizas y lo que recibes mueve el mismo inventario, sin pasar datos de un lado a otro."
+    />
+    <div class="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      {
+        modules.map((m) => (
+          <a href={m.href} target="_blank" rel="noopener" class="lux-glass lux-glass-hover fondo-oscuro group relative block p-6">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/25 to-indigo-500/20 text-violet-200 ring-1 ring-inset ring-violet-300/20">
+              <Icon name={m.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-5 flex items-center gap-1 text-base font-semibold text-white">
+              {m.title}
+              <Icon name="tabler:arrow-up-right" class="h-4 w-4 text-slate-500 transition group-hover:text-violet-300" />
+            </h3>
+            <p class="mt-2 text-sm font-light leading-relaxed text-slate-300">{m.text}</p>
+          </a>
+        ))
+      }
+    </div>
+    <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="También incluye">
+      {
+        extras.map((e) => (
+          <li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200">
+            <Icon name="tabler:check" class="h-3.5 w-3.5 text-violet-300" />
+            {e}
+          </li>
+        ))
+      }
+    </ul>
+  </WidgetWrapper>
+
+  <!-- Rubros **************************************************** -->
+  <WidgetWrapper id="rubros" containerClass="max-w-7xl">
+    <Headline
+      tagline="Para tu negocio"
+      title="Hecho para negocios que venden productos"
+      subtitle="Si tienes mostrador, bodega o despachas pedidos, Neighbour Market te sirve."
+    />
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+      {
+        rubros.map((r) => (
+          <a href={r.href} target="_blank" rel="noopener" class="lux-glass lux-glass-hover fondo-oscuro flex items-center gap-3 p-4 text-sm text-slate-200 transition hover:text-white sm:p-5">
+            <Icon name={r.icon} class="h-6 w-6 shrink-0 text-violet-300" />
+            {r.text}
+          </a>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- Integración con Sofía ************************************* -->
+  <IntegracionMarketSofia from="market" />
+
+  <!-- Planes **************************************************** -->
+  <WidgetWrapper id="planes" containerClass="max-w-6xl">
+    <Headline
+      tagline="Planes y precios"
+      title="Empieza con lo que necesitas"
+      subtitle="La facturación electrónica está incluida en todos los planes; solo compras aparte el certificado digital de tu empresa."
+    />
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        plans.map((p) => (
+          <div class:list={['lux-glass fondo-oscuro relative flex flex-col p-6 sm:p-8', p.featured && 'ring-1 ring-violet-400/50']}>
+            {p.featured && (
+              <span class="absolute right-5 top-5 rounded-full bg-violet-500/20 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-violet-200 ring-1 ring-inset ring-violet-300/30">
+                Con página web
+              </span>
+            )}
+            <h3 class="text-lg font-semibold text-white">Plan {p.name}</h3>
+            <p class="mt-1 text-sm font-light text-slate-400">{p.text}</p>
+            <p class="mt-6 text-4xl font-semibold tabular-nums text-white">{p.price}</p>
+            <p class="mt-1 text-sm text-slate-400">{p.note}</p>
+            <ul class="mt-6 space-y-2.5">
+              {p.items.map((it) => (
+                <li class="flex items-start gap-2 text-sm font-light text-slate-200">
+                  <Icon name="tabler:check" class="mt-0.5 h-4 w-4 shrink-0 text-violet-300" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={p.cta.href}
+              target="_blank"
+              rel="noopener"
+              class:list={[
+                'mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition duration-300',
+                p.featured
+                  ? 'bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 hover:-translate-y-0.5'
+                  : 'border border-white/15 text-slate-200 hover:border-white/30 hover:text-white',
+              ]}
+            >
+              {p.cta.text}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-center text-sm font-light text-slate-400">Los planes Pyme y Full incluyen 15 días gratis, sin tarjeta.</p>
+  </WidgetWrapper>
+
+  <!-- Preguntas frecuentes ************************************** -->
+  <WidgetWrapper id="preguntas" containerClass="max-w-4xl">
+    <Headline tagline="Preguntas frecuentes" title="Lo que nos preguntan antes de empezar" />
+    <div class="space-y-3">
+      {
+        faqs.map((f) => (
+          <details class="lux-glass group p-5 sm:p-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+              {f.q}
+              <Icon name="tabler:plus" class="h-5 w-5 shrink-0 text-violet-300 transition group-open:rotate-45" />
+            </summary>
+            <p class="mt-3 font-light leading-relaxed text-slate-300">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- CTA ******************************************************* -->
+  <WidgetWrapper id="empieza" containerClass="max-w-5xl">
+    <div class="lux-glass relative overflow-hidden p-8 text-center md:p-14">
+      <div class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-violet-600/30 blur-3xl" aria-hidden="true"></div>
+      <h2 class="lux-heading relative text-3xl font-semibold leading-tight tracking-tight md:text-[2.5rem] font-heading">
+        Crea tu tienda y empieza a vender hoy
+      </h2>
+      <p class="relative mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-slate-300">
+        Ingresa el nombre de tu negocio, carga tus productos con la pistola o desde un Excel y abre la caja desde el primer día.
+      </p>
+      <div class="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={signupURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+          Crear mi tienda
+          <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+        </a>
+        <a href={`${M}/`} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+          Ir a market.neighbour.cl
+          <Icon name="tabler:chevron-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </WidgetWrapper>
+</Layout>

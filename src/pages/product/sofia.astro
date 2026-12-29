@@ -1,0 +1,292 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import FondoVideo from '~/layouts/FondoVideo.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import IntegracionMarketSofia from '~/components/widgets/IntegracionMarketSofia.astro';
+
+import sofiaLogo from '~/assets/images/products/sofia-logo.svg';
+import sofiaPanel from '~/assets/images/products/sofia-panel.jpg';
+import sofiaAvatar from '~/assets/images/products/sofia-avatar.webp';
+
+const metadata = {
+  title: 'Sofía: Asistente Virtual con IA',
+  description:
+    'Sofía es una asistente virtual con IA hecha en Chile: llama, responde WhatsApp y correo, agenda citas, cobra y encuesta las 24 horas. Pide tu demo.',
+  openGraph: {
+    images: [{ url: '~/assets/images/og/og-sofia.jpg', width: 1200, height: 630, alt: 'Sofía, asistente virtual con IA' }],
+  },
+};
+
+const siteURL = 'https://sofia.neighbour.cl/';
+const demoURL = 'https://sofia.neighbour.cl/#demo';
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://neighbour.cl/product/sofia#software',
+  name: 'Sofía',
+  alternateName: 'Sofía, asistente virtual con IA',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Asistente virtual con inteligencia artificial',
+  operatingSystem: 'Web',
+  url: 'https://neighbour.cl/product/sofia',
+  sameAs: [siteURL],
+  description: metadata.description,
+  featureList: [
+    'Llamadas de voz en tiempo real',
+    'WhatsApp con texto y notas de voz',
+    'Correo electrónico',
+    'Toma de horas y recordatorios',
+    'Ventas, cobranza y encuestas',
+    'Servicio al cliente y derivación de llamadas',
+    'Panel con resumen y transcripción de cada conversación',
+    'Integración con Neighbour Market y otros sistemas por API',
+  ],
+  inLanguage: 'es-CL',
+  provider: { '@id': 'https://neighbour.cl/#organization' },
+};
+
+const channels = [
+  { icon: 'tabler:phone-call', label: 'Llamadas' },
+  { icon: 'tabler:brand-whatsapp', label: 'WhatsApp' },
+  { icon: 'tabler:microphone', label: 'Notas de voz' },
+  { icon: 'tabler:mail', label: 'Correo' },
+];
+
+const uses = [
+  { icon: 'tabler:calendar-plus', title: 'Toma de horas', text: 'Tu agenda abierta las 24 horas, con horas reales de tu calendario.' },
+  { icon: 'tabler:bell-ringing', title: 'Recordatorios', text: 'Confirma, reagenda o libera la hora antes de que se pierda.' },
+  { icon: 'tabler:trending-up', title: 'Ventas', text: 'Califica, responde objeciones y deja la reunión con tu ejecutivo.' },
+  { icon: 'tabler:clipboard-list', title: 'Encuestas', text: 'Pregunta como una persona y guarda respuestas que se pueden medir.' },
+  { icon: 'tabler:cash', title: 'Cobranza', text: 'Recuerda, propone acuerdos y envía el link de pago, dentro de la ley.' },
+  { icon: 'tabler:headset', title: 'Servicio al cliente', text: 'Responde con tu información y crea un caso cuando no sabe.' },
+  { icon: 'tabler:phone-incoming', title: 'Recepcionista', text: 'Contesta, entiende el motivo y deriva al área correcta.' },
+  { icon: 'tabler:speakerphone', title: 'Publicidad con permiso', text: 'Solo a quien aceptó recibirla, y siempre con la opción de salir.' },
+  { icon: 'tabler:user-star', title: 'Asistente personal', text: 'Te agenda, te recuerda y le escribe a quien necesites.' },
+];
+
+const pieces = [
+  { icon: 'tabler:id-badge-2', title: 'Asistente', text: 'Su nombre, su voz, su tono y todo lo que sabe de tu negocio: horarios, sucursales, precios y preguntas frecuentes.' },
+  { icon: 'tabler:route', title: 'Flujo', text: 'El objetivo de la conversación, los datos que debe pedir, los resultados posibles y las reglas que no puede romper.' },
+  { icon: 'tabler:tool', title: 'Habilidades', text: 'Agendar, recordar, cotizar, cobrar con un link, encuestar, derivar o crear un caso. Solo lo que el flujo le permite.' },
+  { icon: 'tabler:messages', title: 'Canales', text: 'Voz, WhatsApp con texto y audio, y correo, con una única conversación por cliente aunque cambie de canal.' },
+  { icon: 'tabler:player-play', title: 'Disparadores', text: 'Cuando tu cliente escribe o llama, cuando lanzas una campaña, cuando se acerca una cita o cuando tu sistema avisa.' },
+];
+
+const principles = [
+  { title: 'Dice la verdad', text: 'Sofía es una inteligencia artificial y, si se lo preguntan, lo dice.' },
+  { title: 'No inventa', text: 'Usa solo la información de tu negocio. Si no sabe algo, lo reconoce y deriva.' },
+  { title: 'Siempre deja rastro', text: 'Ninguna conversación termina sin un resultado registrado y un resumen.' },
+  { title: 'Respeta el «no»', text: 'Horarios, frecuencia y bajas se cumplen antes de cada contacto.' },
+];
+
+const faqs = [
+  {
+    q: '¿Es legal que una IA llame o escriba a mis clientes?',
+    a: 'Sí, cumpliendo las reglas. Sofía dice que es una inteligencia artificial si se lo preguntan, respeta el registro «No Molestar» del SERNAC y las bajas, y aplica horarios y frecuencia de contacto antes de cada llamada. Para publicidad, solo contacta a quien dio su consentimiento.',
+  },
+  {
+    q: '¿Mi equipo puede tomar una conversación?',
+    a: 'Sí. Cuando un caso necesita criterio humano, o el cliente pide hablar con una persona, Sofía deriva a tu equipo con un resumen de lo conversado.',
+  },
+  {
+    q: '¿Se conecta con mi agenda, mi CRM o mi punto de venta?',
+    a: 'Sofía trae su propia agenda y registro de contactos, así que puedes partir sin integrar nada. Se conecta con Neighbour Market y, si usas otro CRM o sistema, se integra por API sin entrar a tu base de datos.',
+  },
+  {
+    q: '¿Qué pasa con los datos de mis clientes?',
+    a: 'Son tuyos. Sofía los trata por encargo tuyo y solo para la conversación que configuraste, conforme a la Ley 21.719 de protección de datos personales.',
+  },
+  {
+    q: '¿Cuánto cuesta?',
+    a: 'Depende de los canales que uses y del volumen de conversaciones: es un plan mensual más el consumo sobre lo incluido. En la demo te mostramos una propuesta para tu caso.',
+  },
+];
+---
+
+<FondoVideo src="/videos/space.mp4" />
+
+<Layout metadata={metadata}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(softwareSchema)} />
+
+  <!-- Hero ****************************************************** -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="lux-orb left-[-12%] top-[10%] h-[30rem] w-[30rem] bg-cyan-500/25"></div>
+      <div class="lux-orb lux-orb-slow right-[-10%] top-[40%] h-[28rem] w-[28rem] bg-blue-600/25"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-12 md:px-6 md:pb-24 md:pt-20 lg:grid-cols-12">
+      <div class="fondo-oscuro lg:col-span-5">
+        <div class="flex items-center gap-3">
+          <img src={sofiaLogo.src} alt="" width="56" height="56" class="h-14 w-auto" decoding="async" />
+          <div>
+            <p class="text-4xl font-semibold tracking-tight text-white font-heading">Sofía</p>
+            <p class="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-cyan-200/80">Asistente virtual con IA</p>
+          </div>
+        </div>
+
+        <h1 class="lux-heading mt-10 text-4xl font-semibold leading-[1.08] tracking-tight md:text-[3.4rem] font-heading">
+          Asistente virtual con IA que llama, escribe y agenda por ti
+        </h1>
+        <p class="mt-6 text-lg font-light leading-relaxed text-slate-300">
+          Sofía conversa con tus clientes por teléfono, WhatsApp, notas de voz y correo como lo haría tu mejor ejecutiva:
+          agenda, recuerda, vende, cobra y encuesta, deja todo registrado y te pasa a una persona cuando hace falta.
+          <strong class="font-medium text-white">Hecha en Chile, disponible 24/7.</strong>
+        </p>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={demoURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+            Pide tu demo
+            <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+          </a>
+          <a href={siteURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+            Escúchala conversar
+            <Icon name="tabler:chevron-right" class="h-4 w-4" />
+          </a>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap gap-2" aria-label="Canales de Sofía">
+          {
+            channels.map((c) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200">
+                <Icon name={c.icon} class="h-4 w-4 text-cyan-300" />
+                {c.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="fondo-oscuro relative lg:col-span-7">
+        <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/35 to-blue-600/10 opacity-60 blur-3xl" aria-hidden="true"></div>
+        <div class="lux-window relative">
+          <div class="flex items-center gap-2 border-b border-white/5 px-4 py-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="ml-3 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-center text-[0.7rem] text-slate-400">sofia.neighbour.cl/app</span>
+          </div>
+          <Image src={sofiaPanel} alt="Panel de Sofía: detalle de una conversación con resumen, datos capturados y transcripción" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 760px, 100vw" class="block h-auto w-full" loading="eager" />
+        </div>
+        <div class="lux-chip lux-float absolute -top-5 right-2 md:-right-6">
+          <img src={sofiaAvatar.src} alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-cyan-400/50" />
+          <span><span class="block text-xs font-medium text-white">Sofía · en llamada</span><span class="lux-wave mt-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+        </div>
+        <div class="lux-chip lux-float lux-float-delay absolute -bottom-6 left-4 md:-left-6">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400/20 text-cyan-300"><Icon name="tabler:calendar-check" class="h-4 w-4" /></span>
+          <span><span class="block text-xs font-medium text-white">Cita agendada</span><span class="block text-[0.65rem] text-slate-400">Confirmación enviada por WhatsApp</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de uso ********************************************** -->
+  <WidgetWrapper id="casos-de-uso" containerClass="max-w-7xl">
+    <Headline
+      tagline="Qué hace"
+      title="Una sola Sofía para todos tus canales"
+      subtitle="El mismo cliente puede empezar por WhatsApp, recibir una llamada y terminar con un correo: Sofía recuerda toda la conversación."
+    />
+    <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+      {
+        uses.map((u) => (
+          <div class="lux-glass lux-glass-hover fondo-oscuro relative p-4 sm:p-6">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-600/20 text-cyan-200 ring-1 ring-inset ring-cyan-300/20">
+              <Icon name={u.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 text-[0.95rem] font-semibold leading-snug text-white sm:mt-5 sm:text-base">{u.title}</h3>
+            <p class="mt-2 text-[0.8rem] font-light leading-relaxed text-slate-300 sm:text-sm">{u.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- Cómo funciona ********************************************* -->
+  <WidgetWrapper id="como-funciona" containerClass="max-w-7xl">
+    <Headline
+      tagline="Cómo funciona"
+      title="Cinco piezas, una asistente a tu medida"
+      subtitle="Cada caso de uso parte de una plantilla: la completamos con tu información y la probamos con clientes simulados antes de que hable con un cliente real."
+    />
+    <ol class="grid gap-3 md:grid-cols-5 md:gap-4">
+      {
+        pieces.map((p, i) => (
+          <li class="lux-glass fondo-oscuro relative p-5 sm:p-6">
+            <span class="text-xs font-semibold tracking-[0.2em] text-slate-500">0{i + 1}</span>
+            <span class="mt-3 flex items-center gap-2 text-lg font-semibold text-white">
+              <Icon name={p.icon} class="h-5 w-5 text-cyan-300" />
+              {p.title}
+            </span>
+            <p class="mt-2 text-sm font-light leading-relaxed text-slate-300">{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        principles.map((p) => (
+          <div class="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300 ring-1 ring-inset ring-cyan-400/30">
+              <Icon name="tabler:check" class="h-3.5 w-3.5" />
+            </span>
+            <span>
+              <span class="block font-semibold text-white">{p.title}</span>
+              <span class="mt-1 block text-sm font-light text-slate-300">{p.text}</span>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- Integración con Neighbour Market ************************** -->
+  <IntegracionMarketSofia from="sofia" />
+
+  <!-- Preguntas frecuentes ************************************** -->
+  <WidgetWrapper id="preguntas" containerClass="max-w-4xl">
+    <Headline tagline="Preguntas frecuentes" title="Lo que todos nos preguntan" />
+    <div class="space-y-3">
+      {
+        faqs.map((f) => (
+          <details class="lux-glass group p-5 sm:p-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+              {f.q}
+              <Icon name="tabler:plus" class="h-5 w-5 shrink-0 text-cyan-300 transition group-open:rotate-45" />
+            </summary>
+            <p class="mt-3 font-light leading-relaxed text-slate-300">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- CTA ******************************************************* -->
+  <WidgetWrapper id="demo-sofia" containerClass="max-w-5xl">
+    <div class="lux-glass relative overflow-hidden p-8 text-center md:p-14">
+      <div class="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/25 blur-3xl" aria-hidden="true"></div>
+      <img src={sofiaLogo.src} alt="" width="64" height="64" class="relative mx-auto h-16 w-auto" loading="lazy" decoding="async" />
+      <h2 class="lux-heading relative mt-6 text-3xl font-semibold leading-tight tracking-tight md:text-[2.5rem] font-heading">
+        Te mostramos a Sofía trabajando con un caso como el tuyo
+      </h2>
+      <p class="relative mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-slate-300">
+        En la demo vemos qué quieres resolver, por qué canales y con qué reglas. Sales con una propuesta, un plan y plazos.
+      </p>
+      <div class="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={demoURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+          Pide tu demo
+          <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+        </a>
+        <a href={siteURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+          Ir a sofia.neighbour.cl
+          <Icon name="tabler:chevron-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </WidgetWrapper>
+</Layout>

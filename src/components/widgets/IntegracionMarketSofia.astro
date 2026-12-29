@@ -1,0 +1,143 @@
+---
+import { Icon } from 'astro-icon/components';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import marketLogo from '~/assets/images/products/neighbour-market-logo.png';
+import sofiaLogo from '~/assets/images/products/sofia-logo.svg';
+import sofiaAvatar from '~/assets/images/products/sofia-avatar.webp';
+
+export interface Props {
+  id?: string;
+  /** Página desde la que se muestra: cambia el enlace al otro producto */
+  from?: 'market' | 'sofia';
+}
+
+const { id = 'integracion', from = 'market' } = Astro.props;
+
+const demoURL = `https://wa.me/56963238857?text=${encodeURIComponent('Hola, quiero conectar Neighbour Market con Sofía')}`;
+
+const steps = [
+  {
+    icon: 'tabler:packages',
+    title: 'Consulta stock y precios',
+    text: 'Cuando un cliente pregunta si tienes un producto, Sofía revisa el inventario de Neighbour Market y responde con el stock y el precio del día.',
+  },
+  {
+    icon: 'tabler:shopping-cart',
+    title: 'Toma pedidos por WhatsApp',
+    text: 'Arma el pedido conversando con tu cliente y lo deja registrado en Neighbour Market, listo para preparar y despachar.',
+  },
+  {
+    icon: 'tabler:receipt',
+    title: 'Avisa pagos pendientes',
+    text: 'Recuerda con respeto las órdenes con pago pendiente y envía el link de pago, dentro de los horarios que tú definas.',
+  },
+];
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl overflow-visible">
+  <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    <div class="lux-orb left-[-8%] top-[20%] h-[26rem] w-[26rem] bg-violet-600/25"></div>
+    <div class="lux-orb lux-orb-slow right-[-8%] top-[45%] h-[26rem] w-[26rem] bg-cyan-500/20"></div>
+  </div>
+
+  <div class="relative z-10">
+    <Headline
+      tagline="Neighbour Market + Sofía"
+      title="Tu punto de venta y tu asistente con IA, trabajando juntos"
+      subtitle="Conecta Neighbour Market con Sofía y atiende a tus clientes por WhatsApp y teléfono con la información real de tu negocio, las 24 horas."
+    />
+
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Pasos -->
+      <div class="fondo-oscuro lg:col-span-6">
+        <div class="flex items-center gap-4">
+          <img src={marketLogo.src} alt="Neighbour Market" width={marketLogo.width} height={marketLogo.height} class="h-9 w-auto object-contain" loading="lazy" decoding="async" />
+          <Icon name="tabler:plus" class="h-5 w-5 text-slate-400" />
+          <span class="flex items-center gap-2">
+            <img src={sofiaLogo.src} alt="" width="36" height="36" class="h-9 w-auto" loading="lazy" decoding="async" />
+            <span class="text-2xl font-semibold tracking-tight text-white font-heading">Sofía</span>
+          </span>
+        </div>
+
+        <ol class="mt-10 space-y-4">
+          {
+            steps.map((s, i) => (
+              <li class="lux-glass flex items-start gap-4 p-5">
+                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-500/20 text-cyan-200 ring-1 ring-inset ring-cyan-300/20">
+                  <Icon name={s.icon} class="h-5 w-5" />
+                </span>
+                <span>
+                  <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Paso {i + 1}</span>
+                  <span class="mt-1 block text-lg font-semibold text-white">{s.title}</span>
+                  <span class="mt-1 block font-light leading-relaxed text-slate-300">{s.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="mt-6 text-sm font-light text-slate-400">
+          Sofía se conecta a Neighbour Market por API: no entra a tu base de datos y solo usa la información que tú le autorizas.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={demoURL} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500 px-7 py-3 font-medium text-white shadow-lg shadow-black/40 ring-1 ring-inset ring-white/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+            <Icon name="tabler:brand-whatsapp" class="h-5 w-5" />
+            Quiero conectarlas
+          </a>
+          {
+            from === 'market' ? (
+              <a href="/product/sofia" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+                Conoce a Sofía
+                <Icon name="tabler:chevron-right" class="h-4 w-4" />
+              </a>
+            ) : (
+              <a href="/product/neighbour-market" class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-medium text-slate-300 transition hover:text-white">
+                Conoce Neighbour Market
+                <Icon name="tabler:chevron-right" class="h-4 w-4" />
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Conversación de ejemplo -->
+      <div class="fondo-oscuro relative lg:col-span-6">
+        <div class="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet-600/35 to-cyan-500/15 opacity-60 blur-3xl" aria-hidden="true"></div>
+        <figure class="lux-window relative" aria-label="Ejemplo de conversación por WhatsApp entre un cliente y Sofía">
+          <div class="flex items-center gap-3 border-b border-white/5 px-4 py-3">
+            <img src={sofiaAvatar.src} alt="" width="32" height="32" class="h-8 w-8 rounded-full ring-2 ring-cyan-400/50" loading="lazy" />
+            <span>
+              <span class="block text-sm font-medium text-white">Sofía · Ferretería El Roble</span>
+              <span class="block text-[0.7rem] text-emerald-300">WhatsApp · en línea</span>
+            </span>
+          </div>
+          <div class="space-y-3 p-4 text-sm md:p-5">
+            <p class="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-emerald-600/30 px-4 py-2.5 text-slate-100 ring-1 ring-inset ring-emerald-400/20">
+              Hola, ¿tienen cemento de 25 kg? Necesito 40 sacos.
+            </p>
+            <p class="inline-flex items-center gap-2 rounded-full bg-cyan-400/10 px-3 py-1 text-[0.7rem] text-cyan-200 ring-1 ring-inset ring-cyan-300/25">
+              <Icon name="tabler:packages" class="h-3.5 w-3.5" />
+              Consultó el inventario de Neighbour Market
+            </p>
+            <p class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-2.5 text-slate-200 ring-1 ring-inset ring-white/10">
+              ¡Hola! Sí, tenemos stock. Los 40 sacos quedan en $239.600. ¿Te los dejo reservados para retiro o despacho?
+            </p>
+            <p class="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-emerald-600/30 px-4 py-2.5 text-slate-100 ring-1 ring-inset ring-emerald-400/20">
+              Despacho, por favor. Mañana en la mañana.
+            </p>
+            <p class="inline-flex items-center gap-2 rounded-full bg-violet-400/10 px-3 py-1 text-[0.7rem] text-violet-200 ring-1 ring-inset ring-violet-300/25">
+              <Icon name="tabler:shopping-cart" class="h-3.5 w-3.5" />
+              Pedido registrado en Neighbour Market
+            </p>
+            <p class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-2.5 text-slate-200 ring-1 ring-inset ring-white/10">
+              Listo, tu pedido quedó ingresado para despacho mañana. Te envío el link de pago por aquí. 🙌
+            </p>
+          </div>
+          <figcaption class="border-t border-white/5 px-4 py-2.5 text-[0.7rem] text-slate-500">Conversación de ejemplo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>

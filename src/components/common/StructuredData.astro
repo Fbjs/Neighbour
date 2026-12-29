@@ -33,6 +33,19 @@ const organization = {
     addressCountry: 'CL',
   },
   areaServed: { '@type': 'Country', name: 'Chile' },
+  // Productos propios
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Productos de Neighbour',
+    itemListElement: [
+      ['Neighbour Market', 'Punto de venta, inventario y facturación electrónica para pymes', '/product/neighbour-market'],
+      ['Sofía', 'Asistente virtual con IA por teléfono, WhatsApp y correo', '/product/sofia'],
+      ['FENIX Contact Center Suite', 'Software de contact center omnicanal', '/product/fenix'],
+    ].map(([name, description, url]) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'SoftwareApplication', '@id': `${SITE_URL}${url}#software`, name, description, url: `${SITE_URL}${url}` },
+    })),
+  },
   contactPoint: [
     {
       '@type': 'ContactPoint',
