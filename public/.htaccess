@@ -1,3 +1,7 @@
+# php -- BEGIN cPanel-generated handler, do not edit
+# This domain inherits the “PHP” package.
+# php -- END cPanel-generated handler, do not edit
+
 # neighbour.cl — sitio estático (Astro). Este archivo se copia a la raíz del build.
 # Probado con Apache 2.4; LiteSpeed (cPanel) entiende las mismas directivas.
 
